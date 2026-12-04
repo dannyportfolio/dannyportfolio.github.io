@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { certificates, type Certificate, type CertificateCategory } from "@/data/certifications";
 import { useLocale } from "@/context/locale-context";
 import { translations } from "@/data/translations";
+import { copyTextToClipboard } from "@/lib/browser/clipboard";
 
 type FilterCategory = "all" | CertificateCategory;
 type SortMode = "featured" | "newest" | "hours";
@@ -27,36 +28,6 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(selector)).filter(
     (el) => !el.hasAttribute("disabled") && el.offsetParent !== null,
   );
-}
-
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fall through to legacy selection copy fallback
-    }
-  }
-
-  if (typeof document === "undefined") return false;
-  const textarea = document.createElement("textarea");
-  textarea.value = text;
-  textarea.setAttribute("readonly", "");
-  textarea.style.position = "fixed";
-  textarea.style.opacity = "0";
-  textarea.style.pointerEvents = "none";
-  document.body.appendChild(textarea);
-  textarea.select();
-
-  let copied = false;
-  try {
-    copied = document.execCommand("copy");
-  } catch {
-    copied = false;
-  }
-  document.body.removeChild(textarea);
-  return copied;
 }
 
 export function CertificationsSection() {

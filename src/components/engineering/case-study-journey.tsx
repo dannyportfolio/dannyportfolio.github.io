@@ -3,7 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Project } from "@/data/projects";
 import { useLocale } from "@/context/locale-context";
+import { translations } from "@/data/translations";
 import { SystemArchitecture, type ArchitectureNode } from "./system-architecture";
+
+type ResilienceMode = "normal" | "failure" | "recovery";
 
 function getNodeType(id: string): ArchitectureNode["type"] {
   if (
@@ -54,8 +57,13 @@ function getNodeType(id: string): ArchitectureNode["type"] {
 
 export function CaseStudyJourney({ project }: { project: Project }) {
   const { locale } = useLocale();
+  const t = translations.caseStudyExplorer;
   const steps = useMemo(() => project.architectureSteps || [], [project.architectureSteps]);
+  const scenarios = useMemo(() => project.resilienceScenarios || [], [project.resilienceScenarios]);
+
   const [active, setActive] = useState(steps[0]?.id || "");
+  const [mode, setMode] = useState<ResilienceMode>("normal");
+  const [activeScenarioId, setActiveScenarioId] = useState(scenarios[0]?.id || "");
 
   const projectNodes: ArchitectureNode[] = useMemo(
     () =>
@@ -102,6 +110,22 @@ export function CaseStudyJourney({ project }: { project: Project }) {
     return null;
   }
 
+  const activeScenario =
+    scenarios.find((item) => item.id === activeScenarioId) ?? scenarios[0] ?? null;
+
+  function focusStage(stepId: string) {
+    setActive(stepId);
+    const el = document.getElementById(`journey-${stepId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function handleSelectScenario(scenarioId: string, stepId: string) {
+    setActiveScenarioId(scenarioId);
+    setActive(stepId);
+  }
+
   return (
     <div className="case-journey">
       <div className="case-journey-visual">
@@ -109,13 +133,7 @@ export function CaseStudyJourney({ project }: { project: Project }) {
           nodes={projectNodes}
           activeNode={active || steps[0]?.id}
           variant="journey"
-          onNodeClick={(id) => {
-            setActive(id);
-            const el = document.getElementById(`journey-${id}`);
-            if (el) {
-              el.scrollIntoView({ behavior: "smooth", block: "center" });
-            }
-          }}
+          onNodeClick={focusStage}
         />
       </div>
 
@@ -134,6 +152,74 @@ export function CaseStudyJourney({ project }: { project: Project }) {
           </article>
         ))}
       </div>
+
+      {scenarios.length > 0 && activeScenario && (
+        <div className="resilience-explorer" aria-label={t.eyebrow[locale]}>
+          <div className="resilience-explorer__header">
+            <div>
+              <p className="eyebrow">{t.eyebrow[locale]}</p>
+              <h3>{t.title[locale]}</h3>
+            </div>
+            <div className="resilience-mode-tabs" role="tablist" aria-label={t.eyebrow[locale]}>
+              {(
+                [
+                  { id: "normal", label: t.modeNormal[locale] },
+                  { id: "failure", label: t.modeFailure[locale] },
+                  { id: "recovery", label: t.modeRecovery[locale] },
+                ] as const
+              ).map((tab) => {
+                const isSelected = mode === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setMode(tab.id)}
+                    className={`resilience-mode-tab${isSelected ? " is-active" : ""}`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="resilience-scenario-tabs" role="group" aria-label={t.title[locale]}>
+            {scenarios.map((scenario) => {
+              const isSelected = scenario.id === activeScenario.id;
+              return (
+                <button
+                  key={scenario.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectScenario(scenario.id, scenario.stepId)}
+                  className={`resilience-scenario-btn${isSelected ? " is-active" : ""}`}
+                >
+                  {scenario.title[locale]}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className={`resilience-detail-card resilience-detail-card--${mode}`} role="tabpanel">
+            <div className="resilience-detail-meta">
+              <span className="mono">
+                {t.affectedStage[locale]}:{" "}
+                {steps.find((s) => s.id === activeScenario.stepId)?.label[locale] ??
+                  activeScenario.stepId}
+              </span>
+            </div>
+            <p className="resilience-detail-copy">
+              {mode === "normal"
+                ? activeScenario.normalExecution[locale]
+                : mode === "failure"
+                  ? activeScenario.failureScenario[locale]
+                  : activeScenario.recoveryStrategy[locale]}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

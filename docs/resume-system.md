@@ -13,5 +13,5 @@ The `/resume/` and `/resume/print/` routes implement a minimalist, ATS-compatibl
 - `src/lib/resume/build-resume.ts`: Pure builder `buildResume(profile, { role, detailed })` that assembles a normalized `ResumeModel` from `masterProfile`. Standard mode renders 3 selected projects; detailed mode renders 4 projects with architecture summaries.
 - `src/lib/resume/filename.ts`: Generates ATS-safe PDF filenames such as `Danial_Fachrudin_Software_Engineer_Resume`.
 - `src/components/resume/resume-document.tsx`: Single-column semantic HTML A4 resume layout with body-embedded contact details, clear section hierarchy, and print-safe spacing.
-- `src/components/resume/resume-page-content.tsx`: Minimalist customizer with 3 target role buttons, Standard/Detailed toggle, `Print / Save PDF` link (`/resume/print/?role=...`), and live A4 preview.
+- `src/components/resume/resume-page-content.tsx`: Minimalist customizer with 4 target role buttons, Standard/Detailed toggle, `Print / Save PDF` link (`/resume/print/?role=...`), and live A4 preview.
 - `src/components/resume/resume-print-content.tsx`: Standalone A4 print view with a screen-only toolbar (`Back to customizer`, dynamic filename badge, and `PrintButton`) that sets `document.title` before calling `window.print()`.

@@ -6,9 +6,13 @@ import { CaseStudyJourney } from "@/components/engineering/case-study-journey";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/projects";
 import { useLocale } from "@/context/locale-context";
+import { getRelatedForProject } from "@/lib/content/portfolio-relations";
+import { translations } from "@/data/translations";
 
 export function CaseStudyContent({ project }: { project: Project }) {
   const { locale } = useLocale();
+  const explorerText = translations.caseStudyExplorer;
+  const related = getRelatedForProject(project);
 
   const sections = [
     {
@@ -104,6 +108,51 @@ export function CaseStudyContent({ project }: { project: Project }) {
               )}
             </section>
           ))}
+
+          {(related.articles.length > 0 || related.posts.length > 0) && (
+            <div className="related-crosslinks">
+              <p className="eyebrow">{explorerText.relatedEyebrow[locale]}</p>
+              <h3>{explorerText.relatedTitle[locale]}</h3>
+              <div
+                className="article-grid"
+                style={{
+                  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                  marginTop: "18px",
+                }}
+              >
+                {related.articles.map((article) => (
+                  <Link
+                    key={article.slug}
+                    href={`/engineering/${article.slug}`}
+                    className="article-card article-card-interactive"
+                    style={{ textDecoration: "none", color: "inherit" }}
+                  >
+                    <p className="mono">/engineering/{article.slug}</p>
+                    <h4 style={{ fontSize: "1.02rem", margin: "8px 0" }}>
+                      {article.title[locale]}
+                    </h4>
+                    <p style={{ fontSize: "0.86rem", color: "var(--muted)" }}>
+                      {article.excerpt[locale]}
+                    </p>
+                  </Link>
+                ))}
+                {related.posts.map((post) => (
+                  <Link
+                    key={post.slug}
+                    href={`/blog/${post.slug}`}
+                    className="article-card article-card-interactive"
+                    style={{ textDecoration: "none", color: "inherit" }}
+                  >
+                    <p className="mono">/blog/{post.slug}</p>
+                    <h4 style={{ fontSize: "1.02rem", margin: "8px 0" }}>{post.title[locale]}</h4>
+                    <p style={{ fontSize: "0.86rem", color: "var(--muted)" }}>
+                      {post.summary[locale]}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="case-footer-actions">
             <Link href="/projects" className="button button-secondary">

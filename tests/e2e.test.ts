@@ -25,6 +25,15 @@ describe("E2E Built Site Verification (SSG output)", () => {
     assert.equal(fs.existsSync(path.join(OUT_DIR, "index.html")), true);
     assert.equal(fs.existsSync(path.join(OUT_DIR, "projects", "index.html")), true);
     assert.equal(fs.existsSync(path.join(OUT_DIR, "sitemap.xml")), true);
+    assert.equal(fs.existsSync(path.join(OUT_DIR, "feed.xml")), true);
+  });
+
+  it("out/feed.xml should be valid RSS 2.0 XML with absolute production URLs", () => {
+    const feed = fs.readFileSync(path.join(OUT_DIR, "feed.xml"), "utf-8");
+    assert.equal(feed.includes('<rss version="2.0"'), true);
+    assert.equal(feed.includes("https://dannyportfolio.github.io/feed.xml"), true);
+    assert.equal(feed.includes("https://dannyportfolio.github.io/blog/"), true);
+    assert.equal(feed.includes("https://dannyportfolio.github.io/engineering/"), true);
   });
 
   it("out/index.html should not contain any deleted projects and should contain all 8 active projects", () => {
@@ -177,5 +186,44 @@ describe("E2E Built Site Verification (SSG output)", () => {
     assert.equal(printHtml.includes("src/data/education.ts"), false);
     assert.equal(resumeHtml.includes("Software Engineer"), true);
     assert.equal(resumeHtml.includes("Danial Fachrudin"), true);
+  });
+
+  it("all exported HTML pages should have zero broken internal links or missing local assets", () => {
+    const htmlFiles: string[] = [];
+    function collectHtml(dir: string) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) collectHtml(fullPath);
+        else if (entry.name.endsWith(".html")) htmlFiles.push(fullPath);
+      }
+    }
+    collectHtml(OUT_DIR);
+    assert.ok(htmlFiles.length > 0, "Expected exported HTML pages in out/");
+
+    const brokenLinks: string[] = [];
+    const missingAssets: string[] = [];
+
+    for (const file of htmlFiles) {
+      const html = fs.readFileSync(file, "utf-8");
+      for (const match of html.matchAll(/href="(\/[^"#?]*)(?:\?[^"#]*)?(?:#[^"]*)?"/g)) {
+        const rel = match[1];
+        if (rel.startsWith("/_next/")) continue;
+        const clean = rel.replace(/\/+$/, "");
+        const asDir = path.join(OUT_DIR, clean, "index.html");
+        const asFile = path.join(OUT_DIR, clean);
+        if (!fs.existsSync(asDir) && !fs.existsSync(asFile)) {
+          brokenLinks.push(`${path.relative(OUT_DIR, file)} -> ${match[0]}`);
+        }
+      }
+      for (const match of html.matchAll(/src="(\/[^"#?]*)"/g)) {
+        const rel = match[1];
+        if (!fs.existsSync(path.join(OUT_DIR, rel))) {
+          missingAssets.push(`${path.relative(OUT_DIR, file)} -> ${rel}`);
+        }
+      }
+    }
+
+    assert.deepEqual(brokenLinks, [], `Broken internal links found:\n${brokenLinks.join("\n")}`);
+    assert.deepEqual(missingAssets, [], `Missing local assets found:\n${missingAssets.join("\n")}`);
   });
 });

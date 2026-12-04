@@ -4,6 +4,11 @@ build/
 coverage/
 node_modules/
 public/
+.agents/
+.claude/
+.cursor/
+.gemini/
+.playwright-mcp/
 package-lock.json
 next-env.d.ts
 *.tsbuildinfo

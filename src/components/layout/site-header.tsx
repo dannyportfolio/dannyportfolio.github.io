@@ -19,15 +19,20 @@ type NavItem = {
   key: string;
 };
 
-export function SiteHeader() {
+export function SiteHeader({ onOpenPalette }: { onOpenPalette?: () => void }) {
   const pathname = usePathname();
-  const { locale, toggleLocale } = useLocale();
+  const { locale, setLocale } = useLocale();
   const t = translations.nav;
+  const paletteText = translations.commandPalette;
 
   const [open, setOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [dark, setDark] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const langMenuRef = useRef<HTMLDivElement>(null);
+  const langButtonRef = useRef<HTMLButtonElement>(null);
+  const langOptionRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const desktopLinks: NavItem[] = [
     { href: "/projects", label: t.projects[locale], key: "projects" },
@@ -110,6 +115,32 @@ export function SiteHeader() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!langMenuOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setLangMenuOpen(false);
+        window.requestAnimationFrame(() => {
+          langButtonRef.current?.focus();
+        });
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [langMenuOpen]);
 
   function toggleTheme() {
     const next = !dark;
@@ -209,19 +240,153 @@ export function SiteHeader() {
           </nav>
 
           <div className="nav-actions">
-            <button
-              type="button"
-              className="lang-button"
-              onClick={toggleLocale}
-              aria-label={`Current language: ${locale.toUpperCase()}. Switch to ${locale === "en" ? "Indonesian" : "English"}`}
-              title={locale === "en" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}
-            >
-              <span className={locale === "en" ? "is-active" : ""}>EN</span>
-              <span className="lang-sep" aria-hidden="true">
-                /
-              </span>
-              <span className={locale === "id" ? "is-active" : ""}>ID</span>
-            </button>
+            {onOpenPalette && (
+              <button
+                type="button"
+                className="palette-trigger"
+                onClick={onOpenPalette}
+                aria-label={paletteText.triggerAria[locale]}
+                title={paletteText.triggerAria[locale]}
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="9" r="5.5" />
+                  <path d="m13.5 13.5 3.5 3.5" />
+                </svg>
+                <span className="palette-trigger__label">{paletteText.triggerLabel[locale]}</span>
+                <kbd className="palette-trigger__kbd mono">⌘K</kbd>
+              </button>
+            )}
+
+            <div className="lang-switcher" ref={langMenuRef}>
+              <button
+                ref={langButtonRef}
+                type="button"
+                className="icon-button"
+                onClick={() => {
+                  const nextOpen = !langMenuOpen;
+                  setLangMenuOpen(nextOpen);
+                  if (nextOpen) {
+                    const activeIndex = locale === "en" ? 0 : 1;
+                    window.requestAnimationFrame(() => {
+                      langOptionRefs.current[activeIndex]?.focus();
+                    });
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                    event.preventDefault();
+                    setLangMenuOpen(true);
+                    const targetIndex = event.key === "ArrowUp" ? 1 : 0;
+                    window.requestAnimationFrame(() => {
+                      langOptionRefs.current[targetIndex]?.focus();
+                    });
+                  }
+                }}
+                aria-label={t.changeLanguage[locale]}
+                title={t.changeLanguage[locale]}
+                aria-haspopup="menu"
+                aria-expanded={langMenuOpen}
+                aria-controls="lang-switcher-menu"
+              >
+                <svg
+                  className="lang-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 8 6 6" />
+                  <path d="m4 14 6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="m22 22-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg>
+              </button>
+
+              {langMenuOpen && (
+                <div
+                  id="lang-switcher-menu"
+                  className="lang-popover"
+                  role="menu"
+                  aria-label={t.changeLanguage[locale]}
+                  onKeyDown={(event) => {
+                    const items = langOptionRefs.current.filter(Boolean) as HTMLButtonElement[];
+                    const currentIndex = items.indexOf(document.activeElement as HTMLButtonElement);
+                    if (event.key === "ArrowDown") {
+                      event.preventDefault();
+                      items[(currentIndex + 1) % items.length]?.focus();
+                    } else if (event.key === "ArrowUp") {
+                      event.preventDefault();
+                      items[(currentIndex - 1 + items.length) % items.length]?.focus();
+                    } else if (event.key === "Home") {
+                      event.preventDefault();
+                      items[0]?.focus();
+                    } else if (event.key === "End") {
+                      event.preventDefault();
+                      items[items.length - 1]?.focus();
+                    } else if (event.key === "Tab") {
+                      setLangMenuOpen(false);
+                    }
+                  }}
+                >
+                  {(
+                    [
+                      { code: "en", label: "English" },
+                      { code: "id", label: "Bahasa Indonesia" },
+                    ] as const
+                  ).map((option, index) => {
+                    const isSelected = locale === option.code;
+                    return (
+                      <button
+                        key={option.code}
+                        ref={(el) => {
+                          langOptionRefs.current[index] = el;
+                        }}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={isSelected}
+                        className={`lang-popover__option ${isSelected ? "is-active" : ""}`}
+                        onClick={() => {
+                          setLocale(option.code);
+                          setLangMenuOpen(false);
+                          langButtonRef.current?.focus();
+                        }}
+                      >
+                        <span>{option.label}</span>
+                        {isSelected && (
+                          <svg
+                            className="lang-popover__check"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+                          </svg>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
             <button
               type="button"

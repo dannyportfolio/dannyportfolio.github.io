@@ -12,11 +12,11 @@ import { HeroParallax } from "@/components/portfolio/hero-parallax";
 import { ProfileSection } from "@/components/portfolio/profile-section";
 import { StickyIntroduction } from "@/components/portfolio/sticky-introduction";
 import { CertificationsSection } from "@/components/portfolio/certifications-section";
+import { ContactSection } from "@/components/portfolio/contact-section";
 import { ResumeTransition } from "@/components/portfolio/resume-transition";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { profile } from "@/data/profile";
 import { principles, skillGroups } from "@/data/skills";
 import { projects } from "@/data/projects";
 import { experiences } from "@/data/experience";
@@ -217,99 +217,6 @@ function PrinciplesSection() {
             </ScrollReveal>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function ContactSection() {
-  const { locale } = useLocale();
-  const t = translations.home;
-
-  return (
-    <section id="contact" className="contact-section contact-story">
-      <div className="container">
-        <ScrollReveal className="contact-content reveal-subtle">
-          <p className="eyebrow">{t.contactEyebrow[locale]}</p>
-          <h2>
-            {t.contactTitle[locale]}
-            <br />
-            <em>{t.contactTitleEm[locale]}</em>
-          </h2>
-          <p>{profile.availability[locale]}</p>
-          <p>{profile.relocation[locale]}</p>
-
-          {profile.contactLinks.length > 0 ? (
-            <div className="contact-channels">
-              {profile.contactLinks.map((link) => {
-                const isExternal = link.href.startsWith("http");
-                const subtitle =
-                  link.type === "email"
-                    ? t.contactEmailSubtitle[locale]
-                    : link.type === "github"
-                      ? t.contactGithubSubtitle[locale]
-                      : link.type === "linkedin"
-                        ? t.contactLinkedinSubtitle[locale]
-                        : link.label;
-                const ariaLabel =
-                  link.type === "email"
-                    ? `${link.label} ${profile.name} (${link.detail ?? profile.email})`
-                    : `${link.label} — ${profile.name} (${locale === "en" ? "opens in a new tab" : "buka di tab baru"})`;
-
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="contact-channel"
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    aria-label={ariaLabel}
-                  >
-                    <span className="contact-channel__icon" aria-hidden="true">
-                      {link.type === "email" ? (
-                        <svg
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
-                          <path d="m3.5 6 6.5 4.75L16.5 6" />
-                        </svg>
-                      ) : link.type === "linkedin" ? (
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
-                        </svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
-                        </svg>
-                      )}
-                    </span>
-                    <span className="contact-channel__body">
-                      <span className="contact-channel__top">
-                        <span className="contact-channel__label">{link.label}</span>
-                        <span className="contact-channel__subtitle">{subtitle}</span>
-                      </span>
-                      <span className="contact-channel__detail">
-                        {link.detail ?? link.href.replace(/^mailto:/, "")}
-                      </span>
-                    </span>
-                    <span className="contact-channel__arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="muted" style={{ marginTop: "24px" }}>
-              {t.contactEmpty[locale]}
-            </p>
-          )}
-        </ScrollReveal>
       </div>
     </section>
   );

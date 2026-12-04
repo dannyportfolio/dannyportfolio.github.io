@@ -26,6 +26,7 @@ A high-level map of directory ownership and feature mappings. Use this guide to 
     │   ├── blog/            # Blog catalog and [slug] post routes
     │   ├── case-studies/    # Product architecture case study pages
     │   ├── engineering/     # Engineering notes and deep dives
+    │   ├── feed.xml/        # Static RSS 2.0 XML feed route (force-static)
     │   ├── journey/         # My Journey five-year personal archive and [slug] chapters
     │   ├── projects/        # Project index page
     │   ├── resume/          # Interactive resume builder & print preview
@@ -34,18 +35,18 @@ A high-level map of directory ownership and feature mappings. Use this guide to 
     │   └── page.tsx         # Homepage narrative composition
     ├── components/          # Reusable UI components by feature domain
     │   ├── blog/            # Blog cards and architecture diagrams
-    │   ├── engineering/     # Terminal cards and request flow diagrams
+    │   ├── engineering/     # EngineeringPageContent, CaseStudyJourney, terminal cards, and request flow diagrams
     │   ├── journey/         # JourneyLandingContent and JourneyChapterContent
-    │   ├── layout/          # SiteHeader, SiteFooter, SiteShell, SiteChrome
-    │   ├── motion/          # ScrollReveal, ScrollProgress, Parallax, PageTransition, AnimatedWords
-    │   ├── portfolio/       # CertificationsSection, Hero, Profile, Principles
-    │   ├── projects/        # ProjectCard and catalog layout
+    │   ├── layout/          # SiteHeader, SiteFooter, SiteShell, SiteChrome, CommandPalette
+    │   ├── motion/          # ScrollReveal, ScrollProgress, ReadingProgressBar, Parallax, PageTransition, AnimatedWords
+    │   ├── portfolio/       # CertificationsSection, ContactSection, Hero, Profile, Principles
+    │   ├── projects/        # ProjectCard and filterable catalog layout
     │   ├── resume/          # ResumeDocument, ResumeCustomizer, ResumePageContent, ResumePrintContent, PrintButton
-    │   └── ui/              # Primitive Badge, Button, ButtonLink
+    │   └── ui/              # Primitive Badge, Button, ButtonLink, CodeBlock
     ├── context/             # Global React contexts (locale-context.tsx)
     ├── data/                # Single source of truth data modules
     │   ├── posts/           # Blog post content modules
-    │   ├── resume/          # Master profile and 3-role presets
+    │   ├── resume/          # Master profile and 4-role presets
     │   ├── certifications.ts # Verified certificates, links, and thumbnails
     │   ├── education.ts     # Education and resume credential mapping (derived from master-profile)
     │   ├── experience.ts    # Career history derived from master-profile
@@ -54,8 +55,8 @@ A high-level map of directory ownership and feature mappings. Use this guide to 
     │   ├── projects.ts      # Project case studies and metadata
     │   ├── skills.ts        # Categorized skills derived from master-profile and principles
     │   └── translations.ts  # EN / ID bilingual dictionary
-    ├── hooks/               # Custom React hooks (useActiveSection, useReducedMotion)
-    └── lib/                 # Utility functions (cn), motion helpers (lib/motion/*), and resume engine (lib/resume/*)
+    ├── hooks/               # Custom React hooks (useActiveSection, useReducedMotion, useScrollProgress)
+    └── lib/                 # Utility functions (cn), browser helpers (clipboard/storage), and contact/content/project/motion/resume helpers
 ```
 
 ---

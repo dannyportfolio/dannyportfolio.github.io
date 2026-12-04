@@ -36,10 +36,22 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Run linter
+        run: npm run lint
+
+      - name: Run typecheck
+        run: npm run typecheck
+
+      - name: Validate OpenSpec specifications
+        run: npx openspec validate --specs
+
       - name: Build static site
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://dannyportfolio.github.io
+
+      - name: Run tests and SSG output verification
+        run: npm test
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

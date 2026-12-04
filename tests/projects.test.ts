@@ -1,6 +1,11 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { projects, getProject } from "../src/data/projects.ts";
+import {
+  filterProjects,
+  getProjectDomain,
+  matchesProjectTechnology,
+} from "../src/lib/projects/filter-projects.ts";
 
 describe("Projects Dataset Verification", () => {
   const REMOVED_SLUGS = ["arvispro", "lelungo", "gegarap", "reklame-gegarap"];
@@ -72,6 +77,24 @@ describe("Projects Dataset Verification", () => {
         assert.ok(step.label.en && step.label.id);
         assert.ok(step.description.en && step.description.id);
       }
+
+      // Resilience scenarios
+      assert.ok(
+        Array.isArray(project.resilienceScenarios) && project.resilienceScenarios.length >= 2,
+        `Project ${project.slug} must include at least 2 resilience scenarios`,
+      );
+      const stepIds = new Set(project.architectureSteps.map((s) => s.id));
+      for (const scenario of project.resilienceScenarios) {
+        assert.ok(scenario.id);
+        assert.ok(
+          stepIds.has(scenario.stepId),
+          `Scenario ${scenario.id} references unknown stepId ${scenario.stepId}`,
+        );
+        assert.ok(scenario.title.en && scenario.title.id);
+        assert.ok(scenario.normalExecution.en && scenario.normalExecution.id);
+        assert.ok(scenario.failureScenario.en && scenario.failureScenario.id);
+        assert.ok(scenario.recoveryStrategy.en && scenario.recoveryStrategy.id);
+      }
     }
   });
 
@@ -81,5 +104,37 @@ describe("Projects Dataset Verification", () => {
       assert.ok(p, `Project ${slug} must be retrievable via getProject`);
       assert.equal(p.slug, slug);
     }
+  });
+
+  it("should filter projects accurately by domain and normalized technology", () => {
+    assert.equal(filterProjects(projects, { domain: "all", technology: "all" }).length, 8);
+
+    const distributed = filterProjects(projects, { domain: "distributed-cloud" });
+    assert.deepEqual(
+      distributed.map((p) => p.slug),
+      ["chainflow", "opspilot", "tragapos"],
+    );
+
+    const goProjects = filterProjects(projects, { technology: "Go" });
+    assert.deepEqual(
+      goProjects.map((p) => p.slug),
+      ["chainflow", "opspilot", "tragapos"],
+    );
+
+    const postgresDistributed = filterProjects(projects, {
+      domain: "distributed-cloud",
+      technology: "PostgreSQL",
+    });
+    assert.deepEqual(
+      postgresDistributed.map((p) => p.slug),
+      ["chainflow", "opspilot", "tragapos"],
+    );
+
+    const chainflow = getProject("chainflow")!;
+    assert.equal(getProjectDomain("chainflow"), "distributed-cloud");
+    assert.equal(matchesProjectTechnology(chainflow, "PostgreSQL"), true);
+    assert.equal(matchesProjectTechnology(chainflow, "Python"), false);
+
+    assert.equal(filterProjects(projects, { domain: "fintech-data", technology: "Go" }).length, 0);
   });
 });

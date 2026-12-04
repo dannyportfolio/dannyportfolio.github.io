@@ -60,6 +60,11 @@ export function BlogListingContent() {
             ]}
           />
           <AnimatedIntro>{t.description[locale]}</AnimatedIntro>
+          <div style={{ marginTop: "18px" }}>
+            <a href="/feed.xml" className="text-link mono" style={{ fontSize: "0.82rem" }}>
+              {translations.readingUx.rssSubscribe[locale]} (/feed.xml) →
+            </a>
+          </div>
         </div>
       </section>
 

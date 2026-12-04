@@ -36,6 +36,11 @@ export const metadata: Metadata = {
     images: [`${SITE_URL}/og-image.png`],
   },
   robots: { index: true, follow: true },
+  alternates: {
+    types: {
+      "application/rss+xml": `${SITE_URL}/feed.xml`,
+    },
+  },
 };
 
 export const viewport: Viewport = {

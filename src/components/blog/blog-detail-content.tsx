@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import { AnimatedIntro, AnimatedWords } from "@/components/motion/animated-text";
+import { ReadingProgressBar } from "@/components/motion/reading-progress-bar";
 import { Badge } from "@/components/ui/badge";
+import { CodeBlock } from "@/components/ui/code-block";
 import type { BlogPost } from "@/data/blog";
 import { useLocale } from "@/context/locale-context";
+import { useActiveSection } from "@/hooks/use-active-section";
+import { getRelatedForBlogPost } from "@/lib/content/portfolio-relations";
 import { translations } from "@/data/translations";
 import { InferencePipelineDiagram } from "@/components/blog/inference-pipeline-diagram";
 import { InferenceArchitectureDiagram } from "@/components/blog/inference-architecture-diagram";
@@ -68,9 +72,13 @@ export function BlogDetailContent({
 }) {
   const { locale, setLocale } = useLocale();
   const t = translations.blogPage;
+  const rx = translations.readingUx;
+  const activeSection = useActiveSection(post.sections.map((section) => section.id));
+  const relatedContent = getRelatedForBlogPost(post);
 
   return (
     <article className="case-study case-study-hero">
+      <ReadingProgressBar label={rx.progressLabel[locale]} />
       <header className="case-header article-header">
         <div className="container">
           <nav className="case-breadcrumb" aria-label="Breadcrumb">
@@ -139,11 +147,19 @@ export function BlogDetailContent({
       <div className="container case-layout">
         <aside className="case-index" aria-label="Table of contents">
           <span className="mono">{locale === "en" ? "Table of Contents" : "Daftar Isi"}</span>
-          {post.sections.map((section) => (
-            <a key={section.id} href={`#${section.id}`}>
-              {section.title[locale]}
-            </a>
-          ))}
+          {post.sections.map((section) => {
+            const isActive = activeSection === section.id;
+            return (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className={isActive ? "is-active" : undefined}
+                aria-current={isActive ? "location" : undefined}
+              >
+                {section.title[locale]}
+              </a>
+            );
+          })}
         </aside>
 
         <div className="case-content">
@@ -216,17 +232,11 @@ export function BlogDetailContent({
               )}
 
               {section.code && (
-                <div className="article-code-block">
-                  <div className="article-code-header">
-                    <span>{section.code.language.toUpperCase()}</span>
-                    {section.code.caption && (
-                      <span style={{ color: "var(--muted)" }}>{section.code.caption[locale]}</span>
-                    )}
-                  </div>
-                  <pre className="article-code-pre">
-                    <code>{section.code.snippet}</code>
-                  </pre>
-                </div>
+                <CodeBlock
+                  language={section.code.language}
+                  snippet={section.code.snippet}
+                  caption={section.code.caption?.[locale]}
+                />
               )}
 
               {section.checklist && (
@@ -243,6 +253,62 @@ export function BlogDetailContent({
               )}
             </section>
           ))}
+
+          {(relatedContent.projects.length > 0 || relatedContent.articles.length > 0) && (
+            <div className="related-crosslinks">
+              {relatedContent.projects.length > 0 && (
+                <div className="related-crosslinks__group">
+                  <h3>{rx.relatedSystems[locale]}</h3>
+                  <div
+                    className="article-grid"
+                    style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}
+                  >
+                    {relatedContent.projects.map((proj) => (
+                      <Link
+                        key={proj.slug}
+                        href={`/case-studies/${proj.slug}`}
+                        className="article-card article-card-interactive"
+                        style={{ textDecoration: "none", color: "inherit" }}
+                      >
+                        <p className="mono">/case-studies/{proj.slug}</p>
+                        <h4 style={{ fontSize: "1.02rem", margin: "8px 0" }}>{proj.name}</h4>
+                        <p style={{ fontSize: "0.86rem", color: "var(--muted)" }}>
+                          {proj.summary[locale]}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {relatedContent.articles.length > 0 && (
+                <div className="related-crosslinks__group">
+                  <h3>{rx.relatedNotes[locale]}</h3>
+                  <div
+                    className="article-grid"
+                    style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}
+                  >
+                    {relatedContent.articles.map((note) => (
+                      <Link
+                        key={note.slug}
+                        href={`/engineering/${note.slug}`}
+                        className="article-card article-card-interactive"
+                        style={{ textDecoration: "none", color: "inherit" }}
+                      >
+                        <p className="mono">/engineering/{note.slug}</p>
+                        <h4 style={{ fontSize: "1.02rem", margin: "8px 0" }}>
+                          {note.title[locale]}
+                        </h4>
+                        <p style={{ fontSize: "0.86rem", color: "var(--muted)" }}>
+                          {note.excerpt[locale]}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Related Articles */}
           {relatedPosts.length > 0 && (

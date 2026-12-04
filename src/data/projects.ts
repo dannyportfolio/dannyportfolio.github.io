@@ -9,6 +9,15 @@ export type ArchitectureStep = {
   description: { en: string; id: string };
 };
 
+export type ResilienceScenario = {
+  id: string;
+  stepId: string;
+  title: LocalizedText;
+  normalExecution: LocalizedText;
+  failureScenario: LocalizedText;
+  recoveryStrategy: LocalizedText;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -28,6 +37,7 @@ export type Project = {
   caseStudy: boolean;
   isNew?: boolean;
   architectureSteps: ArchitectureStep[];
+  resilienceScenarios: ResilienceScenario[];
 };
 
 export const projects: Project[] = [
@@ -170,6 +180,48 @@ export const projects: Project[] = [
         },
       },
     ],
+    resilienceScenarios: [
+      {
+        id: "chainflow-ambiguous-timeout",
+        stepId: "rpc-failover-router",
+        title: {
+          en: "Ambiguous RPC Broadcast Timeout",
+          id: "Timeout Broadcast RPC yang Ambigu",
+        },
+        normalExecution: {
+          en: "TxProcessor persists the signed payload in PREPARED state, broadcasts via the priority RPC provider, and advances the execution to BROADCASTED.",
+          id: "TxProcessor menyimpan payload bertanda tangan pada status PREPARED, mengirim via provider RPC utama, dan memajukan status ke BROADCASTED.",
+        },
+        failureScenario: {
+          en: "A worker crashes mid-broadcast or an RPC node drops the connection after accepting the transaction, leaving broadcast status uncertain.",
+          id: "Worker crash di tengah broadcast atau node RPC memutus koneksi setelah menerima transaksi sehingga status siaran tidak pasti.",
+        },
+        recoveryStrategy: {
+          en: "Before allocating a new nonce or rebroadcasting, recovery checks the persisted tx_hash via TransactionByHash and ProviderGuard failover, reconciling on-chain state first.",
+          id: "Sebelum mengalokasikan nonce baru atau mengirim ulang, pemulihan memeriksa tx_hash tersimpan via TransactionByHash dan failover ProviderGuard untuk rekonsiliasi on-chain.",
+        },
+      },
+      {
+        id: "chainflow-stale-mempool-reorg",
+        stepId: "confirmation-reorg-monitor",
+        title: {
+          en: "Stale Mempool & Chain Reorganization",
+          id: "Mempool Macet & Chain Reorganization",
+        },
+        normalExecution: {
+          en: "Confirmation Monitor tracks block depth across RPC providers and transitions settled executions to FINALIZED.",
+          id: "Confirmation Monitor memantau kedalaman blok lintas provider RPC dan menandai eksekusi yang tuntas sebagai FINALIZED.",
+        },
+        failureScenario: {
+          en: "Gas spikes stall an underpriced transaction in the mempool, or a shallow chain reorg invalidates a previously observed block hash.",
+          id: "Lonjakan biaya gas membuat transaksi tertahan di mempool, atau chain reorg membatalkan block hash yang sempat tercatat.",
+        },
+        recoveryStrategy: {
+          en: "The monitor cross-checks block hashes across providers to detect reorgs and triggers a 15% Replace-By-Fee (RBF) bump on the original nonce without creating gaps.",
+          id: "Monitor memverifikasi silang block hash lintas provider untuk mendeteksi reorg dan memicu kenaikan biaya RBF 15% pada nonce awal tanpa celah nonce.",
+        },
+      },
+    ],
   },
   {
     slug: "lendloop",
@@ -303,6 +355,48 @@ export const projects: Project[] = [
         },
       },
     ],
+    resilienceScenarios: [
+      {
+        id: "lendloop-dual-write",
+        stepId: "transactional-outbox-queue",
+        title: {
+          en: "Webhook Delivery Outage After Loan Approval",
+          id: "Gangguan Pengiriman Webhook Setelah Persetujuan Pinjaman",
+        },
+        normalExecution: {
+          en: "Convex commits the loan state transition and an outbox event atomically, then dispatches an HMAC SHA-256 signed payload to n8n.",
+          id: "Convex menyimpan perubahan status pinjaman dan event outbox secara atomik, lalu mengirim payload bertanda tangan HMAC SHA-256 ke n8n.",
+        },
+        failureScenario: {
+          en: "The downstream n8n webhook or notification provider is temporarily unreachable, or a retried HTTP callback arrives more than once.",
+          id: "Webhook n8n atau penyedia notifikasi sementara tidak terjangkau, atau callback HTTP dikirim ulang lebih dari sekali.",
+        },
+        recoveryStrategy: {
+          en: "Outbox rows preserve delivery state for safe retry, HMAC signatures reject replayed requests outside the 5-minute window, and compound idempotency keys block duplicate reminders.",
+          id: "Baris outbox menjaga status pengiriman untuk retry aman, tanda tangan HMAC menolak replay di luar jendela 5 menit, dan kunci idempotensi gabungan mencegah pengingat ganda.",
+        },
+      },
+      {
+        id: "lendloop-auth-tamper",
+        stepId: "user-identity-auth",
+        title: {
+          en: "Client-Supplied Role or Ownership Tampering",
+          id: "Manipulasi Peran atau Kepemilikan dari Sisi Klien",
+        },
+        normalExecution: {
+          en: "Clerk JWT claims authenticate the session and Convex mutations check borrower/owner identity before mutating records.",
+          id: "Klaim JWT Clerk mengautentikasi sesi dan mutasi Convex memverifikasi identitas peminjam/pemilik sebelum mengubah data.",
+        },
+        failureScenario: {
+          en: "A modified client request attempts to pass another user's ID or elevated admin parameters directly in mutation payloads.",
+          id: "Request klien yang dimodifikasi mencoba mengirim ID pengguna lain atau parameter peran admin di payload mutasi.",
+        },
+        recoveryStrategy: {
+          en: "Server mutations ignore client-supplied identity fields, deriving actor permissions solely from verified Clerk session tokens and failing closed.",
+          id: "Mutasi server mengabaikan field identitas dari klien, menurunkan izin aktor murni dari token sesi Clerk terverifikasi, dan menolak akses secara fail-closed.",
+        },
+      },
+    ],
   },
   {
     slug: "opspilot",
@@ -415,6 +509,48 @@ export const projects: Project[] = [
         description: {
           en: "Returns deterministic JSON envelopes and maps internal domain errors to RFC-compliant HTTP status codes in under 15ms.",
           id: "Mengembalikan envelope respons JSON terstandarisasi dan memetakan error domain ke status HTTP dalam waktu <15ms.",
+        },
+      },
+    ],
+    resilienceScenarios: [
+      {
+        id: "opspilot-tenant-boundary",
+        stepId: "jwt-rbac-guard",
+        title: {
+          en: "Cross-Tenant Request & Token Revocation",
+          id: "Akses Lintas Tenant & Pencabutan Token",
+        },
+        normalExecution: {
+          en: "API Gateway routes HTTPS traffic to the Go handler, which verifies HS256 JWT claims and binds tenant context for downstream queries.",
+          id: "API Gateway meneruskan trafik HTTPS ke handler Go yang memverifikasi klaim JWT HS256 dan mengikat konteks tenant untuk kueri.",
+        },
+        failureScenario: {
+          en: "A caller presents a revoked token, supplies a forged tenant_id in the request body, or floods endpoints from a single IP.",
+          id: "Pemanggil mengirim token yang sudah dicabut, memalsukan tenant_id di body request, atau membanjiri endpoint dari satu IP.",
+        },
+        recoveryStrategy: {
+          en: "Middleware checks token revocation and sliding-window IP rate limits at ingress while PostgreSQL repositories scope every SQL query strictly by verified JWT tenant claims.",
+          id: "Middleware memeriksa pencabutan token dan rate limit IP di ingress sementara repositori PostgreSQL membatasi setiap kueri SQL berdasarkan klaim tenant JWT.",
+        },
+      },
+      {
+        id: "opspilot-lambda-connections",
+        stepId: "dual-persistence",
+        title: {
+          en: "Ephemeral Lambda Connection Exhaustion",
+          id: "Kejenuhan Koneksi Database pada Lambda Ephemeral",
+        },
+        normalExecution: {
+          en: "The shared http.Handler tree runs identically inside a containerized server or ARM64 AWS Lambda runtime using a bounded connection pool.",
+          id: "Pohon http.Handler yang sama berjalan identik di server kontainer maupun runtime AWS Lambda ARM64 dengan pool koneksi terukur.",
+        },
+        failureScenario: {
+          en: "Concurrent serverless cold starts spike PostgreSQL connections beyond safe limits or fail startup if schema migrations lag.",
+          id: "Lonjakan cold start serverless membuka terlalu banyak koneksi PostgreSQL atau mengalami ketidaksesuaian skema.",
+        },
+        recoveryStrategy: {
+          en: "Lambda invocations enforce capped connection pools alongside versioned up/down SQL migrations and thread-safe in-memory repository adapters for isolated testing.",
+          id: "Eksekusi Lambda membatasi ukuran pool koneksi disertai migrasi SQL berversi dan adapter repositori in-memory untuk pengujian terisolasi.",
         },
       },
     ],
@@ -539,6 +675,48 @@ export const projects: Project[] = [
         },
       },
     ],
+    resilienceScenarios: [
+      {
+        id: "idx-provider-failover",
+        stepId: "provider-registry",
+        title: {
+          en: "Market Data Provider Outage & Corrupt Candles",
+          id: "Gangguan Provider Data Pasar & Candle Anomali",
+        },
+        normalExecution: {
+          en: "The provider registry ingests daily OHLCV bars in priority order, passes them through the validation gate, and computes indicators.",
+          id: "Registri provider mengambil data OHLCV harian sesuai urutan prioritas, melewati gerbang validasi, dan menghitung indikator.",
+        },
+        failureScenario: {
+          en: "An upstream vendor API times out or returns zero-volume sessions, split anomalies, or missing trading days.",
+          id: "API vendor upstream mengalami timeout atau mengembalikan sesi bervolume nol, anomali split, maupun hari perdagangan yang hilang.",
+        },
+        recoveryStrategy: {
+          en: "Multi-provider fallback switches to secondary feeds or stale-cache snapshots while the quality gate explicitly rejects malformed bars instead of fabricating prices.",
+          id: "Fallback multi-provider beralih ke feed cadangan atau cache tersimpan sementara gerbang kualitas menolak bar cacat tanpa mengarang harga.",
+        },
+      },
+      {
+        id: "idx-macro-regime-gate",
+        stepId: "macro-regime",
+        title: {
+          en: "Weak Macro Regime Suppression",
+          id: "Pembatasan Sinyal saat Rezim Makro Lemah",
+        },
+        normalExecution: {
+          en: "When the IHSG benchmark regime and Chaikin Money Flow confirm healthy participation, valid setups emit risk-reward trade plans.",
+          id: "Saat rezim indeks IHSG dan Chaikin Money Flow mendukung partisipasi sehat, setup valid menghasilkan trade plan berimbang risiko.",
+        },
+        failureScenario: {
+          en: "Individual ticker momentum triggers during a broad IHSG downtrend or when primary analytics dependencies are unavailable.",
+          id: "Momentum ticker individual muncul di tengah tren turun IHSG yang luas atau saat modul analitik utama tidak tersedia.",
+        },
+        recoveryStrategy: {
+          en: "The macro regime filter restricts aggressive trade permissions and the analytics engine falls back cleanly to native CMF and Wyckoff VPA indicators.",
+          id: "Filter rezim makro membatasi izin posisi agresif dan engine analitik beralih ke indikator CMF serta Wyckoff VPA native.",
+        },
+      },
+    ],
   },
   {
     slug: "veloura",
@@ -645,6 +823,48 @@ export const projects: Project[] = [
         },
       },
     ],
+    resilienceScenarios: [
+      {
+        id: "veloura-ledger-concurrency",
+        stepId: "inventory-ledger",
+        title: {
+          en: "Concurrent Multi-Warehouse Stock Movements",
+          id: "Mutasi Stok Bersamaan Lintas Gudang",
+        },
+        normalExecution: {
+          en: "Goods receipts, workshop transfers, and B2B allocations append signed ledger entries inside PostgreSQL transactions.",
+          id: "Penerimaan barang, transfer bengkel, dan alokasi B2B menambahkan entri buku besar di dalam transaksi PostgreSQL.",
+        },
+        failureScenario: {
+          en: "Simultaneous order allocations or partial cancellations risk race conditions and stock balance drift if balances are overwritten in place.",
+          id: "Alokasi pesanan bersamaan atau pembatalan parsial berisiko menimbulkan race condition jika saldo stok ditimpa langsung.",
+        },
+        recoveryStrategy: {
+          en: "Append-only double-entry ledger rows derive authoritative stock balances atomically and record full WIB audit trails without destructive updates.",
+          id: "Buku besar double-entry append-only menurunkan saldo stok secara atomik serta menyimpan jejak audit WIB tanpa menimpa histori.",
+        },
+      },
+      {
+        id: "veloura-public-demo-isolation",
+        stepId: "rbac-audit",
+        title: {
+          en: "Public Showcase vs. Production Data Isolation",
+          id: "Isolasi Mode Showcase Publik vs. Data Produksi",
+        },
+        normalExecution: {
+          en: "Authenticated warehouse and production roles access live company modules scoped by server-enforced RBAC.",
+          id: "Peran gudang dan produksi terautentikasi mengakses modul internal sesuai batasan RBAC di server.",
+        },
+        failureScenario: {
+          en: "Public demo visitors browse ERP workflows on Vercel where internal client records must never leak or be mutated.",
+          id: "Pengunjung demo publik menjelajahi alur ERP di Vercel di mana data internal klien tidak boleh bocor atau berubah.",
+        },
+        recoveryStrategy: {
+          en: "The public display build runs behind an isolated sandbox mode with Zod boundary validation, keeping production tenant records strictly unreachable.",
+          id: "Versi display publik berjalan dalam mode sandbox terisolasi dengan validasi Zod di batas modul sehingga data produksi tetap tertutup.",
+        },
+      },
+    ],
   },
   {
     slug: "astraops",
@@ -748,6 +968,48 @@ export const projects: Project[] = [
         description: {
           en: "Maintains tamper-evident records of freight quotes, commercial decisions, and telematics event updates.",
           id: "Menyimpan rekaman transaksi penawaran kargo, keputusan komersial, dan riwayat event pengiriman.",
+        },
+      },
+    ],
+    resilienceScenarios: [
+      {
+        id: "astraops-duplicate-quotes",
+        stepId: "idempotency-gate",
+        title: {
+          en: "Duplicate Quote Submissions & Burst Traffic",
+          id: "Pengiriman Kuotasi Ganda & Lonjakan Trafik",
+        },
+        normalExecution: {
+          en: "Shippers submit FTL quote requests through Zod-validated endpoints that create a tracked lead and initial audit event.",
+          id: "Pengirim mengajukan kuotasi FTL lewat endpoint tervalidasi Zod yang membuat prospek dan event audit awal.",
+        },
+        failureScenario: {
+          en: "Flaky mobile networks trigger retries on submission, or automated bots attempt quote-endpoint flooding.",
+          id: "Jaringan seluler yang tidak stabil memicu pengiriman ulang, atau bot mencoba membanjiri endpoint kuotasi.",
+        },
+        recoveryStrategy: {
+          en: "Idempotency keys deduplicate retried submissions while Honeypot checks and token-bucket rate limiting absorb abusive request bursts.",
+          id: "Kunci idempotensi menduplikasi ulang request yang aman sementara cek Honeypot dan rate limit token-bucket menahan lonjakan trafik.",
+        },
+      },
+      {
+        id: "astraops-waybill-boundary",
+        stepId: "telematics-tracking",
+        title: {
+          en: "Public Waybill Lookup Without Internal Exposure",
+          id: "Pelacakan Waybill Publik Tanpa Eksposur Internal",
+        },
+        normalExecution: {
+          en: "Clients query shipment checkpoints through the public portal backed by structured state transitions.",
+          id: "Klien mengecek checkpoint pengiriman lewat portal publik yang didukung transisi state terstruktur.",
+        },
+        failureScenario: {
+          en: "Public showcase visitors or unauthenticated requests attempt to reach internal fleet operations routes.",
+          id: "Pengunjung showcase publik atau request tak terotentikasi mencoba mengakses rute operasional armada internal.",
+        },
+        recoveryStrategy: {
+          en: "A fail-closed showcase gate separates public quote/waybill lookup from internal commercial state machines and audit logs.",
+          id: "Gerbang showcase fail-closed memisahkan pencarian kuotasi/waybill publik dari state machine komersial dan audit log internal.",
         },
       },
     ],
@@ -882,6 +1144,48 @@ export const projects: Project[] = [
         },
       },
     ],
+    resilienceScenarios: [
+      {
+        id: "griya-token-reuse",
+        stepId: "domain-services",
+        title: {
+          en: "Refresh Token Reuse & IDOR Boundary Checks",
+          id: "Deteksi Reuse Refresh Token & Proteksi IDOR",
+        },
+        normalExecution: {
+          en: "The gateway extracts httpOnly cookie JWTs and routes commands over Redis to Identity and Listing services.",
+          id: "Gateway mengekstrak JWT cookie httpOnly dan merutekan perintah lewat Redis ke layanan Identity dan Listing.",
+        },
+        failureScenario: {
+          en: "A stolen refresh token is replayed after rotation, or an authenticated user attempts to modify another owner's listing.",
+          id: "Refresh token yang dicuri dipakai ulang setelah rotasi, atau pengguna mencoba mengubah listing milik orang lain.",
+        },
+        recoveryStrategy: {
+          en: "Identity service detects refresh-token reuse and revokes the token family immediately, while domain services enforce ownership checks and ReDoS-safe search filters.",
+          id: "Layanan Identity mendeteksi pemakaian ulang refresh token dan mencabut keluarga token, sementara layanan domain menegakkan cek kepemilikan dan filter tahan ReDoS.",
+        },
+      },
+      {
+        id: "griya-rpc-errors",
+        stepId: "redis-rpc-bus",
+        title: {
+          en: "Cross-Service Error Mapping Over Redis RPC",
+          id: "Pemetaan Error Lintas Layanan pada Redis RPC",
+        },
+        normalExecution: {
+          en: "Microservices exchange shared Zod-validated DTOs across Redis transport via @griya/nest-common.",
+          id: "Microservice bertukar DTO tervalidasi Zod lewat transport Redis melalui @griya/nest-common.",
+        },
+        failureScenario: {
+          en: "A downstream service rejects malformed ObjectIds or throws a domain validation failure inside an RPC handler.",
+          id: "Layanan downstream menolak ObjectId cacat atau melempar kegagalan validasi domain di dalam handler RPC.",
+        },
+        recoveryStrategy: {
+          en: "Shared RPC exception filters map DomainError payloads back across the gateway into deterministic HTTP error responses without leaking stack traces.",
+          id: "Filter eksepsi RPC bersama memetakan payload DomainError kembali melalui gateway menjadi respons HTTP deterministik tanpa membocorkan stack trace.",
+        },
+      },
+    ],
   },
   {
     slug: "tragapos",
@@ -1007,6 +1311,48 @@ export const projects: Project[] = [
         description: {
           en: "Broadcasts real-time kitchen tickets and gate unlock events over local outlet LAN.",
           id: "Menyiarkan tiket dapur dan sinyal pembukaan gerbang secara real-time melalui jaringan LAN outlet lokal.",
+        },
+      },
+    ],
+    resilienceScenarios: [
+      {
+        id: "tragapos-wan-disconnect",
+        stepId: "delta-outbox-sync",
+        title: {
+          en: "Outlet Internet Loss During Peak Checkout",
+          id: "Putusnya Internet Outlet saat Jam Sibuk Checkout",
+        },
+        normalExecution: {
+          en: "Edge checkout writes transactions to local SQLite WAL and streams append-only outbox events with UUIDv7 IDs to the Cloud Hub.",
+          id: "Checkout Edge mencatat transaksi ke SQLite WAL lokal dan mengirim event outbox append-only ber-ID UUIDv7 ke Cloud Hub.",
+        },
+        failureScenario: {
+          en: "WAN connectivity drops completely at a venue while cashiers continue taking orders and kitchen displays stay active on LAN.",
+          id: "Koneksi WAN terputus total di lokasi sementara kasir terus melayani pesanan dan layar dapur tetap berjalan di LAN.",
+        },
+        recoveryStrategy: {
+          en: "Edge mode operates autonomously on SQLite WAL and local WebSocket LAN broadcasts, then drains queued outbox events idempotently via /v1/sync/push when WAN returns.",
+          id: "Mode Edge beroperasi mandiri di SQLite WAL dan broadcast LAN WebSocket, lalu menyinkronkan antrean outbox secara idempoten lewat /v1/sync/push saat WAN pulih.",
+        },
+      },
+      {
+        id: "tragapos-offline-qr-replay",
+        stepId: "offline-ed25519",
+        title: {
+          en: "Offline QR Ticket Verification & Double-Scan Prevention",
+          id: "Verifikasi Tiket QR Offline & Pencegahan Scan Ganda",
+        },
+        normalExecution: {
+          en: "Cloud Hub signs issued tickets with Ed25519 private keys so Edge gates verify signatures locally using the embedded public key.",
+          id: "Cloud Hub menandatangani tiket dengan kunci privat Ed25519 sehingga gerbang Edge memverifikasi tanda tangan secara lokal.",
+        },
+        failureScenario: {
+          en: "A visitor presents a forged QR payload or attempts to reuse an already redeemed ticket while the gate has no internet access.",
+          id: "Pengunjung memindai payload QR palsu atau mencoba memakai ulang tiket yang sudah ditukar saat gerbang offline.",
+        },
+        recoveryStrategy: {
+          en: "Local Ed25519 signature checks reject forged payloads in constant time and atomic SQLite WAL redemption records block duplicate gate entries immediately.",
+          id: "Verifikasi Ed25519 lokal menolak payload palsu dan pencatatan penukaran atomik di SQLite WAL langsung memblokir scan ganda.",
         },
       },
     ],

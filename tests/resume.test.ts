@@ -68,9 +68,15 @@ test("buildResume prioritizes role-specific skills and projects and supports det
     backendStandard.skillCategories.slice(0, 3).map((category) => category.id),
     ["languages", "backend", "databases"],
   );
-  assert.equal(backendStandard.projects[1]?.slug, "veloura");
+  assert.equal(backendStandard.projects[0]?.slug, "chainflow");
+  assert.equal(backendStandard.projects[1]?.slug, "opspilot");
+  assert.equal(backendStandard.projects[2]?.slug, "veloura");
   assert.equal(backendStandard.projects.length, 3);
   assert.equal(backendStandard.projects[0]?.architecture, undefined);
+
+  const systemsStandard = buildResume(masterProfile, { role: "systems", detailed: false });
+  assert.equal(systemsStandard.projects[0]?.slug, "chainflow");
+  assert.equal(masterProfile.projects.length, 8);
 
   const fullstackDetailed = buildResume(masterProfile, { role: "fullstack", detailed: true });
   assert.equal(fullstackDetailed.role, "fullstack");
