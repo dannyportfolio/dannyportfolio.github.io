@@ -7,13 +7,14 @@ import { buildResume } from "../src/lib/resume/build-resume.ts";
 import { resumeBaseFilename } from "../src/lib/resume/filename.ts";
 
 test("masterProfile preserves accurate career timeline and verified gaps", () => {
-  assert.equal(masterProfile.experience.length, 3);
+  assert.equal(masterProfile.experience.length, 2);
   const periods = masterProfile.experience.map(
     (item) => item.periodLabel ?? `${item.startYear} - ${item.endYear}`,
   );
-  assert.deepEqual(periods, ["April 2026 - November 2026", "2023 - Present", "2021 - 2023"]);
-  assert.equal(masterProfile.education.length, 0);
-  assert.equal(education.length, 0);
+  assert.deepEqual(periods, ["April 2026 - November 2026", "2021 - Present"]);
+  assert.equal(masterProfile.education.length, 1);
+  assert.equal(education.length, 1);
+  assert.equal(education[0]?.institution, "SMK Negeri 1 Kepanjen");
   assert.ok(masterProfile.informationGaps.length > 0);
   assert.ok(masterProfile.certifications.some((cert) => cert.status === "verified"));
 });
@@ -51,7 +52,7 @@ test("buildResume defaults to Software Engineer standard mode with no unverified
   assert.equal(resume.detailed, false);
   assert.equal(resume.filenameBase, "Danial_Fachrudin_Software_Engineer_Resume");
   assert.equal(resume.projects.length, 3);
-  assert.equal(resume.education.length, 0);
+  assert.equal(resume.education.length, 1);
 
   const serialized = JSON.stringify(resume);
   assert.ok(!serialized.includes("—"), "Resume output should not contain em dashes");

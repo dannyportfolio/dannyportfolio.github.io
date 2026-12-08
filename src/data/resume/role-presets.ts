@@ -115,7 +115,7 @@ export const rolePresets: Record<RoleId, RolePreset> = {
   fullstack: {
     id: "fullstack",
     label: "Full Stack Engineer",
-    tagline: "Next.js, TypeScript, Node.js, PostgreSQL",
+    tagline: "Backend-Focused | Go, Node.js, TypeScript, PostgreSQL",
     focus: [
       "Next.js",
       "React",

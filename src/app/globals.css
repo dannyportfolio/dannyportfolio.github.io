@@ -2341,7 +2341,7 @@ p {
 }
 
 .resume-contact {
-  font-size: 9.5pt;
+  font-size: 8.85pt;
   font-style: normal;
   line-height: 1.4;
   color: #1f2937;
@@ -2501,6 +2501,15 @@ p {
 .resume-cert-item {
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.resume-cert-item .resume-cert-name,
+.resume-cert-item .resume-item-org {
+  font-size: 8.5pt;
+}
+
+.resume-cert-item .resume-item-link {
+  font-size: 8.1pt;
 }
 
 .print-page {

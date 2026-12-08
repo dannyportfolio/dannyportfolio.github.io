@@ -94,10 +94,21 @@ function scoreTags(tags: string[], weights: Map<string, number>): number {
 
 function buildSummary(
   profile: MasterProfile,
+  role: RoleId,
   weights: Map<string, number>,
   detailed: boolean,
   referenceDate?: Date,
 ): string {
+  const years = getEngineeringYears(profile.timeline.engineeringSince, referenceDate);
+  if (role === "fullstack") {
+    const core =
+      `Full Stack Engineer (Backend-Focused) with ${years}+ years of software engineering experience since ${profile.timeline.engineeringSince}, designing and delivering production web applications, REST APIs, and relational database systems. ` +
+      `Specializes in backend architecture using Go, TypeScript, Node.js, PostgreSQL, and MySQL while building responsive React and Next.js interfaces. ` +
+      `Combines independent commercial software delivery since ${profile.timeline.freelanceSince} and international remote contract engineering with end-to-end technical ownership across system design, third-party integrations, server-side security, automated testing, CI/CD deployment, and post-handoff production maintenance.`;
+    if (!detailed) return core;
+    return `${core} ${profile.summary.sentences[0].text} ${profile.summary.sentences[3].text}`;
+  }
+
   const ranked = profile.summary.sentences
     .map((sentence, index) => ({
       sentence,
@@ -230,7 +241,7 @@ export function buildResume(
   const preset = rolePresets[role];
 
   const contact: ResumeContactItem[] = [
-    { label: "Location", value: `${profile.identity.location} (Open to Remote & Relocation)` },
+    { label: "Location", value: profile.identity.location },
     {
       label: "Email",
       value: profile.contact.email,
@@ -254,7 +265,7 @@ export function buildResume(
   ];
 
   const additional: { label: string; value: string }[] = [
-    { label: "Work preference", value: profile.preferences.workArrangement },
+    { label: "Work Preference", value: profile.preferences.workArrangement },
     { label: "Relocation", value: profile.preferences.relocation },
   ];
 
@@ -272,7 +283,7 @@ export function buildResume(
     name: profile.identity.name,
     headline: `${preset.label} | ${preset.tagline}`,
     contact,
-    summary: buildSummary(profile, weights, detailed, selection.referenceDate),
+    summary: buildSummary(profile, role, weights, detailed, selection.referenceDate),
     skillCategories: buildSkillCategories(profile, role, detailed, weights),
     experience: buildExperience(profile, detailed, weights),
     projects: buildProjects(profile, role, detailed, weights),

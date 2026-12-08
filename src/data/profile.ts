@@ -88,10 +88,13 @@ export const targetRoles: Record<
   },
   fullstack: {
     label: { en: rolePresets.fullstack.label, id: rolePresets.fullstack.label },
-    subtitle: { en: rolePresets.fullstack.tagline, id: "Next.js, TypeScript, Node.js, PostgreSQL" },
+    subtitle: {
+      en: rolePresets.fullstack.tagline,
+      id: "Fokus Backend | Go, Node.js, TypeScript, PostgreSQL",
+    },
     summary: {
-      en: "Full stack engineer connecting Next.js and React interfaces with dependable backend services, relational databases, and automated testing.",
-      id: "Full stack engineer yang menghubungkan antarmuka Next.js dan React dengan layanan backend, basis data relasional, dan pengujian otomatis.",
+      en: "Full Stack Engineer (Backend-Focused) combining Go, Node.js, TypeScript, and PostgreSQL backend architecture with React and Next.js interfaces, automated testing, and production delivery.",
+      id: "Full Stack Engineer (Backend-Focused) yang memadukan arsitektur backend Go, Node.js, TypeScript, dan PostgreSQL dengan antarmuka React dan Next.js, pengujian otomatis, dan delivery produksi.",
     },
   },
   systems: {

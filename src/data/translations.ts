@@ -143,8 +143,8 @@ export const translations = {
     experienceTitle: { en: "A career shaped", id: "Karier yang ditempa" },
     experienceTitleEm: { en: "by shipping.", id: "dengan membangun produk." },
     experienceDescription: {
-      en: "Software engineering professionally since 2021, launching independent client delivery in 2023, and contributing on international remote contracts.",
-      id: "Berkarya di bidang software engineering sejak 2021, memulai praktik freelance independen pada 2023, dan berkontribusi dalam kontrak remote internasional.",
+      en: "Software engineering professionally since 2021, launching independent client delivery in 2023, and contributing on international remote contracts. Seeking full-time software engineering roles while open to contract engagements.",
+      id: "Berkarya di bidang software engineering sejak 2021, memulai praktik freelance independen pada 2023, dan berkontribusi dalam kontrak remote internasional. Sedang mencari peluang kerja software engineering full-time maupun kontrak.",
     },
     certificationsEyebrow: { en: "07 / Certifications", id: "07 / Sertifikasi" },
     certificationsTitle: { en: "Verified technical", id: "Kredensial teknis" },

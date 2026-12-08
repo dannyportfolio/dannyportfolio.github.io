@@ -166,7 +166,7 @@ export const masterProfile = {
     email: "danialfacrudin@gmail.com",
     portfolio: "https://dannyportfolio.github.io",
     github: "https://github.com/dannyportfolio",
-    linkedin: "https://www.linkedin.com/in/danialfachrudin23/",
+    linkedin: "https://linkedin.com/in/danialfachrudin23",
   },
   /** Overall software engineering start vs. independent freelance start. */
   timeline: { engineeringSince: ENGINEERING_START_YEAR, freelanceSince: FREELANCE_START_YEAR },
@@ -483,7 +483,7 @@ export const masterProfile = {
       title: "Backend Engineer",
       organization: "80&Company",
       organizationUrl: "https://80and.co/en",
-      location: "Remote · Contract",
+      location: "Remote | Contract",
       employmentType: "Contract",
       startYear: 2026,
       endYear: 2026,
@@ -492,36 +492,50 @@ export const masterProfile = {
       status: "user-provided",
       bullets: [
         {
-          text: "Contributed remotely as a Backend Engineer under a fixed-term contract in an international engineering environment across TypeScript, Node.js, NestJS, and Go.",
+          text: "Engineered and maintained server-side application features across TypeScript, Node.js, NestJS, and Go services under a fixed-term contract within an international engineering team.",
           tags: ["TypeScript", "Node.js", "NestJS", "Go"],
         },
         {
-          text: "Delivered backend engineering tasks across distributed remote workflows, maintaining code quality, API reliability, and cross-team collaboration.",
+          text: "Delivered production backend changes across distributed remote workflows, upholding API reliability, code quality standards, and cross-functional collaboration.",
           tags: ["TypeScript", "Node.js", "NestJS", "Go", "API Design"],
         },
       ],
     },
     {
-      id: "freelance",
-      title: "Independent Software Engineer & Founder",
-      organization: "Independent Practice",
-      location: "Remote",
-      employmentType: "Freelance / Independent Practice",
-      startYear: 2023,
+      id: "independent-engineering",
+      title: "Full Stack Software Engineer",
+      organization: "Independent Practice & Software Systems",
+      location: "Remote | Freelance",
+      employmentType: "Freelance & Independent Practice",
+      startYear: 2021,
       endYear: "Present",
-      defaultBulletLimit: 5,
+      defaultBulletLimit: 6,
       status: "user-provided",
       bullets: [
         {
-          text: "Launched an independent software engineering practice in 2023, directly acquiring clients, scoping business workflows, defining architecture, and managing end-to-end delivery.",
-          tags: ["Requirements Gathering", "Data Modeling", "System Design", "API Design"],
+          text: "Progressed from building APIs, backend services, relational SQL databases, and web applications (2021-2023 across TypeScript, JavaScript, Node.js, Go, Python, Docker, and Linux; AWS Academy Cloud Foundations, October 2023) to launching an independent commercial freelance practice in 2023.",
+          tags: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Node.js",
+            "Go",
+            "PostgreSQL",
+            "REST APIs",
+            "Docker",
+            "API Design",
+          ],
         },
         {
-          text: "Engineered and delivered commercial client systems including AstraOps (B2B freight quoting and waybill tracking for PT Trukindo Logistik Prima) and Veloura ERP (garment manufacturing and multi-warehouse inventory ledger for PT Veloura Yogyakarta).",
+          text: "Analyzed client requirements, architected full-stack business systems, and managed end-to-end production handoff and maintenance, delivering an Operational Management System for PT Trukindo Logistik Prima (B2B freight quoting and waybill tracking) and Veloura ERP for PT Veloura Yogyakarta (garment manufacturing and multi-warehouse inventory).",
           tags: ["Next.js", "TypeScript", "PostgreSQL", "REST APIs", "System Design"],
         },
         {
-          text: "Designed relational schemas and transactional workflows in PostgreSQL and MySQL (indexing, migrations, append-only ledgers, and state machines), enforcing server-side RBAC, JWT, and OAuth 2.0.",
+          text: "Built full-stack web applications and administrative dashboards with React, Next.js, TypeScript, and Tailwind CSS connected to Go and Node.js REST APIs, third-party integrations, and HMAC-signed webhooks.",
+          tags: ["REST APIs", "Node.js", "TypeScript", "Go", "Next.js", "React", "Webhooks"],
+        },
+        {
+          text: "Designed relational database schemas and transactional workflows in PostgreSQL and MySQL (indexing, versioned migrations, append-only inventory ledgers, and order state machines) to preserve operational data integrity.",
           tags: [
             "PostgreSQL",
             "MySQL",
@@ -534,41 +548,12 @@ export const masterProfile = {
           ],
         },
         {
-          text: "Built REST APIs and full-stack web applications in TypeScript, Node.js, Go, Next.js, and React, integrating third-party services, signed webhooks, and administrative dashboards.",
-          tags: ["REST APIs", "Node.js", "TypeScript", "Go", "Next.js", "React", "Webhooks"],
+          text: "Enforced server-side authentication and authorization across client portals and internal routes using RBAC, JWT, OAuth 2.0, and Zod schema validation.",
+          tags: ["RBAC", "JWT", "OAuth 2.0", "Zod", "Security"],
         },
         {
-          text: "Containerized services with Docker and automated deployments via CI/CD pipelines to managed hosting and serverless platforms.",
+          text: "Containerized applications with Docker and automated deployments via CI/CD pipelines to serverless and managed hosting environments, owning production debugging and ongoing maintenance.",
           tags: ["Docker", "CI/CD", "GitHub Actions", "Vercel", "Serverless", "AWS Lambda"],
-        },
-        {
-          text: "Investigated and resolved production issues across APIs, failed deployments, third-party integrations, and security boundaries after handoff.",
-          tags: ["Production Debugging", "Structured Logging", "Security"],
-        },
-      ],
-    },
-    {
-      id: "foundational-engineering",
-      title: "Software Engineer",
-      organization: "Independent Engineering & Software Projects",
-      location: "Indonesia",
-      employmentType: "Foundational Engineering",
-      startYear: 2021,
-      endYear: 2023,
-      defaultBulletLimit: 3,
-      status: "user-provided",
-      bullets: [
-        {
-          text: "Started software engineering in 2021 following vocational Software Engineering (Rekayasa Perangkat Lunak) training, building core competence in backend services, relational databases, and web applications.",
-          tags: ["Data Modeling", "REST APIs", "TypeScript", "JavaScript", "SQL"],
-        },
-        {
-          text: "Designed and implemented early software systems across TypeScript/JavaScript, Node.js, Go, Python, and SQL, establishing practical habits in API design, schema modeling, and Git workflows.",
-          tags: ["Node.js", "Go", "Python", "SQL", "Git", "API Design"],
-        },
-        {
-          text: "Built cloud and containerization fundamentals across Docker, Linux workflows, and AWS Academy Cloud Foundations (completed October 2023) prior to launching independent client services.",
-          tags: ["Docker", "CI/CD", "Serverless"],
         },
       ],
     },
@@ -779,8 +764,8 @@ export const masterProfile = {
     },
     {
       slug: "astraops",
-      title: "AstraOps",
-      subtitle: "B2B freight quoting and waybill tracking platform",
+      title: "Operational Management System",
+      subtitle: "B2B freight quoting and waybill tracking platform for PT Trukindo Logistik Prima",
       context: "Client Production System (PT Trukindo Logistik Prima)",
       status: "verified",
       link: projectLink("astraops"),
@@ -821,7 +806,14 @@ export const masterProfile = {
     },
   ] satisfies ProfileProject[] as ProfileProject[],
 
-  education: [] as ProfileEducation[],
+  education: [
+    {
+      institution: "SMK Negeri 1 Kepanjen",
+      credential: "Software Engineering (Rekayasa Perangkat Lunak)",
+      period: "GPA: 3.8",
+      status: "user-provided",
+    },
+  ] satisfies ProfileEducation[] as ProfileEducation[],
 
   certifications: certificates.map((cert) => ({
     name: cert.title,
@@ -836,20 +828,19 @@ export const masterProfile = {
   languages: [] as ProfileLanguage[],
 
   preferences: {
-    workArrangement: "Open to remote, hybrid, or on-site roles, including contract engagements.",
-    relocation: "Open to relocating to the Netherlands, Germany, or the United States.",
+    workArrangement:
+      "Seeking full-time software engineering opportunities, with openness to contract engagements. Remote-first international collaboration preferred.",
+    relocation:
+      "International relocation is negotiable (including the Netherlands, Germany, or the United States), subject to role requirements and sponsorship arrangements.",
   },
 
   references: [] as { name: string; role: string; contact: string }[],
 
   /** Facts the owner must confirm before they can appear on a resume. */
   informationGaps: [
-    "Employer, internship, or studio name and exact months for 2021 to 2023 (currently shown as Foundational Engineering & Software Projects).",
     "Specific deliverables or systems at 80&Company (April 2026 - November 2026) beyond the verified contract summary.",
-    "Start and end months for each role (ATS systems compute tenure from dates; years only are shown for 2021-2023 and 2023-Present).",
-    "Client names or industries that may be listed for freelance work.",
-    "Measurable outcomes (users, latency, cost, delivery time) that can be stated with evidence.",
-    "Education: institution, degree or program, and dates.",
+    "Start and end months for independent engineering and client practice (2021 - Present; years only are shown).",
+    "Attendance and graduation years for SMK Negeri 1 Kepanjen (Software Engineering).",
     "Spoken languages and proficiency (for example Indonesian and English).",
     "Phone number, if it should appear on the resume.",
     "Evidence for MySQL and production debugging beyond the owner's statement.",

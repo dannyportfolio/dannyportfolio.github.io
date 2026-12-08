@@ -20,10 +20,10 @@ The system SHALL generate every resume variant from one centralized verified mas
 - **WHEN** a visitor selects a supported target role (`software`, `backend`, `fullstack`, `systems`) or passes `?role=<id>`
 - **THEN** the headline, summary composition, skill category order, bullet emphasis, and project priority update from the single master profile without introducing unverified skills or changing factual dates
 
-#### Scenario: Timeline Honesty and Omission of Unverified Sections
+#### Scenario: Timeline Honesty and Verified Vocational Education
 
-- **WHEN** the master profile contains distinct software engineering (`2021 - 2023`), independent freelance (`2023 - Present`), and contract (`April 2026 - November 2026`) periods and an empty education list
-- **THEN** the resume renders all chronological periods in reverse-chronological order and omits empty sections rather than printing placeholder notes
+- **WHEN** the master profile contains the consolidated independent software engineering & client practice period (`2021 - Present`, explicitly detailing 2021 systems engineering start and 2023 client practice launch), the contract period (`April 2026 - November 2026`), and verified vocational education (`SMK Negeri 1 Kepanjen`, `Software Engineering (Rekayasa Perangkat Lunak)`, `GPA: 3.8`)
+- **THEN** the resume renders all chronological periods in reverse-chronological order alongside the verified vocational education without implying a university degree or rendering empty sections
 
 ### Requirement: Automated January Experience Tenure Calculation
 
