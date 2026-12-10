@@ -2,6 +2,8 @@
 out/
 build/
 coverage/
+cv-revision-output/
+master-cv-output/
 node_modules/
 public/
 .agents/
