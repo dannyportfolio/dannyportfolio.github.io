@@ -11,6 +11,7 @@ type ResilienceMode = "normal" | "failure" | "recovery";
 function getNodeType(id: string): ArchitectureNode["type"] {
   if (
     id.includes("client") ||
+    id.includes("browser") ||
     id.includes("discovery") ||
     id.includes("intake") ||
     id.includes("brand") ||
@@ -31,7 +32,9 @@ function getNodeType(id: string): ArchitectureNode["type"] {
     id.includes("idempotency") ||
     id.includes("auth") ||
     id.includes("rbac") ||
-    id.includes("gateway")
+    id.includes("gateway") ||
+    id.includes("proxy") ||
+    id.includes("bff")
   ) {
     return "service";
   }
@@ -40,6 +43,7 @@ function getNodeType(id: string): ArchitectureNode["type"] {
   }
   if (
     id.includes("database") ||
+    id.includes("postgres") ||
     id.includes("ledger") ||
     id.includes("storage") ||
     id.includes("order")
@@ -127,30 +131,32 @@ export function CaseStudyJourney({ project }: { project: Project }) {
   }
 
   return (
-    <div className="case-journey">
-      <div className="case-journey-visual">
-        <SystemArchitecture
-          nodes={projectNodes}
-          activeNode={active || steps[0]?.id}
-          variant="journey"
-          onNodeClick={focusStage}
-        />
-      </div>
+    <>
+      <div className="case-journey">
+        <div className="case-journey-visual">
+          <SystemArchitecture
+            nodes={projectNodes}
+            activeNode={active || steps[0]?.id}
+            variant="journey"
+            onNodeClick={focusStage}
+          />
+        </div>
 
-      <div className="case-journey-steps">
-        {steps.map((item, index) => (
-          <article
-            key={item.id}
-            id={`journey-${item.id}`}
-            className={active === item.id ? "is-active" : ""}
-          >
-            <span className="mono">
-              {locale === "en" ? "STAGE" : "TAHAP"} {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3>{item.label[locale]}</h3>
-            <p>{item.description[locale]}</p>
-          </article>
-        ))}
+        <div className="case-journey-steps">
+          {steps.map((item, index) => (
+            <article
+              key={item.id}
+              id={`journey-${item.id}`}
+              className={active === item.id ? "is-active" : ""}
+            >
+              <span className="mono">
+                {locale === "en" ? "STAGE" : "TAHAP"} {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{item.label[locale]}</h3>
+              <p>{item.description[locale]}</p>
+            </article>
+          ))}
+        </div>
       </div>
 
       {scenarios.length > 0 && activeScenario && (
@@ -220,6 +226,6 @@ export function CaseStudyJourney({ project }: { project: Project }) {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

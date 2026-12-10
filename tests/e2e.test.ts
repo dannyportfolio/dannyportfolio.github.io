@@ -133,6 +133,23 @@ describe("E2E Built Site Verification (SSG output)", () => {
     }
   });
 
+  it("out/case-studies should render resilience explorer outside the sticky case-journey grid", () => {
+    const wmsHtml = fs.readFileSync(
+      path.join(OUT_DIR, "case-studies", "wms-laravel-rust", "index.html"),
+      "utf-8",
+    );
+
+    assert.equal(wmsHtml.includes("node-client"), true);
+    assert.equal(wmsHtml.includes("node-service"), true);
+    assert.equal(wmsHtml.includes("node-api"), true);
+    assert.equal(wmsHtml.includes("node-database"), true);
+    assert.equal(
+      wmsHtml.includes('</article></div></div><div class="resilience-explorer"'),
+      true,
+      "resilience-explorer must be rendered as a sibling outside .case-journey to avoid sticky overlap",
+    );
+  });
+
   it("out/sitemap.xml should only contain URLs for active projects", () => {
     const sitemap = fs.readFileSync(path.join(OUT_DIR, "sitemap.xml"), "utf-8");
 

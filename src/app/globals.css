@@ -9486,7 +9486,8 @@ pre code {
 }
 
 .resilience-explorer {
-  margin-top: 28px;
+  grid-column: 1 / -1;
+  margin-top: 36px;
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
