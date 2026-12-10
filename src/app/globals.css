@@ -3153,6 +3153,35 @@ p {
 }
 
 /* Project-Specific Translucent Themes */
+.project-card--wms-laravel-rust .project-thumbnail {
+  background:
+    radial-gradient(ellipse 85% 70% at 85% 15%, rgba(234, 88, 12, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(14, 165, 233, 0.16), transparent 60%),
+    linear-gradient(145deg, #fff7ed 0%, #f5f7fc 50%, #eef6ff 100%);
+}
+:root[data-theme="dark"] .project-card--wms-laravel-rust .project-thumbnail {
+  background:
+    radial-gradient(ellipse 85% 70% at 85% 15%, rgba(234, 88, 12, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(14, 165, 233, 0.14), transparent 65%),
+    linear-gradient(145deg, #1f1410 0%, #141a24 50%, #0d1722 100%);
+}
+.project-card--wms-laravel-rust .project-thumbnail__orb {
+  background: radial-gradient(
+    circle,
+    rgba(234, 88, 12, 0.34) 0%,
+    rgba(14, 165, 233, 0.16) 50%,
+    transparent 70%
+  );
+}
+:root[data-theme="dark"] .project-card--wms-laravel-rust .project-thumbnail__orb {
+  background: radial-gradient(
+    circle,
+    rgba(234, 88, 12, 0.42) 0%,
+    rgba(14, 165, 233, 0.2) 50%,
+    transparent 70%
+  );
+}
+
 .project-card--chainflow .project-thumbnail {
   background:
     radial-gradient(ellipse 85% 70% at 85% 15%, rgba(99, 102, 241, 0.16), transparent 70%),

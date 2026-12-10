@@ -10,6 +10,7 @@ describe("E2E Built Site Verification (SSG output)", () => {
   const REMOVED_SLUGS = ["arvispro", "lelungo", "gegarap", "reklame-gegarap"];
 
   const EXPECTED_SLUGS = [
+    "wms-laravel-rust",
     "chainflow",
     "lendloop",
     "opspilot",
@@ -36,7 +37,7 @@ describe("E2E Built Site Verification (SSG output)", () => {
     assert.equal(feed.includes("https://dannyportfolio.github.io/engineering/"), true);
   });
 
-  it("out/index.html should not contain any deleted projects and should contain all 8 active projects", () => {
+  it("out/index.html should not contain any deleted projects and should contain all 9 active projects", () => {
     const html = fs.readFileSync(path.join(OUT_DIR, "index.html"), "utf-8");
 
     // Check removed names, slugs, and domains are NOT present
@@ -68,10 +69,10 @@ describe("E2E Built Site Verification (SSG output)", () => {
     }
 
     // Check project count indicator
-    assert.equal(html.includes("08"), true, "Homepage should display 08 selected projects");
+    assert.equal(html.includes("09"), true, "Homepage should display 09 selected projects");
   });
 
-  it("out/projects/index.html should list only the 8 active projects", () => {
+  it("out/projects/index.html should list only the 9 active projects", () => {
     const html = fs.readFileSync(path.join(OUT_DIR, "projects", "index.html"), "utf-8");
 
     for (const name of REMOVED_NAMES) {

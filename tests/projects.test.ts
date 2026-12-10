@@ -10,6 +10,7 @@ import {
 describe("Projects Dataset Verification", () => {
   const REMOVED_SLUGS = ["arvispro", "lelungo", "gegarap", "reklame-gegarap"];
   const EXPECTED_SLUGS = [
+    "wms-laravel-rust",
     "chainflow",
     "lendloop",
     "opspilot",
@@ -20,8 +21,8 @@ describe("Projects Dataset Verification", () => {
     "tragapos",
   ];
 
-  it("should contain exactly 8 verified projects", () => {
-    assert.equal(projects.length, 8);
+  it("should contain exactly 9 verified projects", () => {
+    assert.equal(projects.length, 9);
   });
 
   it("should match the expected active project slugs in order", () => {
@@ -107,12 +108,24 @@ describe("Projects Dataset Verification", () => {
   });
 
   it("should filter projects accurately by domain and normalized technology", () => {
-    assert.equal(filterProjects(projects, { domain: "all", technology: "all" }).length, 8);
+    assert.equal(filterProjects(projects, { domain: "all", technology: "all" }).length, 9);
 
     const distributed = filterProjects(projects, { domain: "distributed-cloud" });
     assert.deepEqual(
       distributed.map((p) => p.slug),
       ["chainflow", "opspilot", "tragapos"],
+    );
+
+    const enterprise = filterProjects(projects, { domain: "enterprise-operations" });
+    assert.deepEqual(
+      enterprise.map((p) => p.slug),
+      ["wms-laravel-rust", "veloura", "astraops"],
+    );
+
+    const rustProjects = filterProjects(projects, { technology: "Rust" });
+    assert.deepEqual(
+      rustProjects.map((p) => p.slug),
+      ["wms-laravel-rust"],
     );
 
     const goProjects = filterProjects(projects, { technology: "Go" });
@@ -129,6 +142,14 @@ describe("Projects Dataset Verification", () => {
       postgresDistributed.map((p) => p.slug),
       ["chainflow", "opspilot", "tragapos"],
     );
+
+    const wms = getProject("wms-laravel-rust")!;
+    assert.equal(getProjectDomain("wms-laravel-rust"), "enterprise-operations");
+    assert.equal(matchesProjectTechnology(wms, "Rust"), true);
+    assert.equal(matchesProjectTechnology(wms, "TypeScript"), true);
+    assert.equal(matchesProjectTechnology(wms, "Next.js"), true);
+    assert.equal(matchesProjectTechnology(wms, "PostgreSQL"), true);
+    assert.equal(matchesProjectTechnology(wms, "Go"), false);
 
     const chainflow = getProject("chainflow")!;
     assert.equal(getProjectDomain("chainflow"), "distributed-cloud");

@@ -32,6 +32,7 @@ export const PROJECT_DOMAIN_OPTIONS: ProjectDomainOption[] = [
 ];
 
 const DOMAIN_BY_SLUG: Record<string, Exclude<ProjectDomainId, "all">> = {
+  "wms-laravel-rust": "enterprise-operations",
   chainflow: "distributed-cloud",
   opspilot: "distributed-cloud",
   tragapos: "distributed-cloud",
@@ -45,6 +46,7 @@ const DOMAIN_BY_SLUG: Record<string, Exclude<ProjectDomainId, "all">> = {
 export const PROJECT_TECH_FILTERS = [
   "all",
   "Go",
+  "Rust",
   "TypeScript",
   "Next.js",
   "PostgreSQL",

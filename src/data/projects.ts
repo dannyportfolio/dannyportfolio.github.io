@@ -42,6 +42,179 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "wms-laravel-rust",
+    name: "Manufacturing Warehouse Management System (WMS)",
+    domain: "github.com/dannyportfolio/WMS-Laravel-Rust",
+    url: "https://github.com/dannyportfolio/WMS-Laravel-Rust",
+    githubUrl: "https://github.com/dannyportfolio/WMS-Laravel-Rust",
+    summary: {
+      en: "Technical foundation prototype for a single-warehouse, serial-tracked cigarette manufacturing WMS using a Next.js 16.5 Frontend & BFF → Laravel Rust 0.2.0 (Axum, Tokio, SQLx) → PostgreSQL 18 architecture. Covers core backend/BFF security boundaries and E2E wiring; inbound, outbound, serial tracking, approval, and stocktake business workflows are not yet implemented.",
+      id: "Prototipe fondasi teknis untuk Sistem Manajemen Gudang (WMS) manufaktur satu gudang dengan pelacakan nomor seri pada arsitektur Next.js 16.5 Frontend & BFF → Laravel Rust 0.2.0 (Axum, Tokio, SQLx) → PostgreSQL 18. Mencakup batas keamanan backend/BFF dan integrasi E2E dasar; alur bisnis inbound, outbound, pelacakan seri, persetujuan, dan stocktake belum diimplementasikan.",
+    },
+    category: {
+      en: "Enterprise Operations & Manufacturing",
+      id: "Operasional Perusahaan & Manufaktur",
+    },
+    highlights: {
+      en: [
+        "Three-tier foundation: Next.js 16.5 BFF → Laravel Rust 0.2.0 → PostgreSQL 18 / Supabase",
+        "Rust backend with Axum, Tokio, SQLx, fail-closed ApiTokenGuard, and RBAC boundary specs",
+        "Correlation-ID middleware paired with Next.js BFF proxy, CSRF double-submit, and HttpOnly cookies",
+        "Initial append-only audit_logs PostgreSQL migration with immutability triggers",
+        "Frontend-to-backend integration verified via 8 E2E probes; business workflows remain unimplemented",
+      ],
+      id: [
+        "Fondasi tiga lapis: Next.js 16.5 BFF → Laravel Rust 0.2.0 → PostgreSQL 18 / Supabase",
+        "Backend Rust dengan Axum, Tokio, SQLx, ApiTokenGuard fail-closed, dan spesifikasi batas RBAC",
+        "Middleware Correlation-ID bersama proxy BFF Next.js, proteksi CSRF, dan cookie HttpOnly",
+        "Migrasi PostgreSQL awal audit_logs append-only dengan trigger imutabilitas",
+        "Integrasi frontend-ke-backend terverifikasi lewat 8 probe E2E; alur bisnis belum diimplementasikan",
+      ],
+    },
+    technologies: [
+      "Rust",
+      "Laravel Rust 0.2.0",
+      "Axum",
+      "Tokio",
+      "SQLx",
+      "Next.js 16.5",
+      "React 19.3",
+      "TypeScript 5.9",
+      "PostgreSQL 18",
+      "Supabase",
+    ],
+    problem: {
+      en: "Serial-tracked manufacturing warehouse operations require strict trust boundaries, trace correlation across services, and immutable auditability before domain inventory movements can be safely built. Without a verified frontend-to-backend security boundary and append-only database foundation, subsequent inbound, outbound, and stocktake workflows risk unauthenticated exposure or inconsistent operational logs.",
+      id: "Operasional gudang manufaktur dengan pelacakan nomor seri membutuhkan batas kepercayaan yang ketat, korelasi jejak lintas layanan, serta auditabilitas immutable sebelum pergerakan stok domain dibangun. Tanpa batas keamanan frontend-ke-backend dan fondasi database append-only yang terverifikasi, alur inbound, outbound, dan stocktake berisiko mengalami celah autentikasi atau log operasional yang tidak konsisten.",
+    },
+    challenge: {
+      en: "Establishing a clean security and observability boundary between a Next.js App Router Backend-for-Frontend (BFF) and a unified Laravel Rust API server before finalizing domain business rules, while keeping health/readiness probes fail-closed when the PostgreSQL 18 service is unavailable and enforcing strict path/CSRF validation on proxied mutations.",
+      id: "Membangun batas keamanan dan observabilitas yang bersih antara Backend-for-Frontend (BFF) Next.js App Router dan server API Laravel Rust terpadu sebelum aturan bisnis domain difinalisasi, sembari memastikan probe kesiapan tetap fail-closed saat layanan PostgreSQL 18 belum aktif dan menerapkan validasi jalur serta CSRF yang ketat pada mutasi terproksi.",
+    },
+    architecture: {
+      en: "Technical foundation prototype structured as Next.js 16.5 Frontend & BFF → Laravel Rust 0.2.0 Backend → PostgreSQL 18 (local) / Supabase PostgreSQL (target production). The Next.js BFF exposes CSRF issuance (/api/auth/csrf), health probes (/api/health/live, /api/health/ready), and an allowlisted server-to-server proxy (/api/proxy/v1/*) forwarding requests with sanitized X-Correlation-ID headers to the Axum/Tokio/SQLx backend. Scope status: foundation middleware, guards, initial audit_logs migration, and BFF wiring are implemented; inbound, outbound, serial tracking, approval, and stocktake workflows remain unimplemented pending domain rule sign-off.",
+      id: "Prototipe fondasi teknis dengan struktur Next.js 16.5 Frontend & BFF → Laravel Rust 0.2.0 Backend → PostgreSQL 18 (lokal) / Supabase PostgreSQL (target produksi). BFF Next.js menyediakan penerbitan CSRF (/api/auth/csrf), probe kesehatan (/api/health/live, /api/health/ready), dan proxy server-to-server berbatas allowlist (/api/proxy/v1/*) yang meneruskan permintaan dengan header X-Correlation-ID tersanitasi ke backend Axum/Tokio/SQLx. Status cakupan: middleware fondasi, guard, migrasi awal audit_logs, dan jalur BFF sudah terimplementasi; alur bisnis inbound, outbound, pelacakan seri, persetujuan, dan stocktake belum diimplementasikan.",
+    },
+    contributions: {
+      en: [
+        "Built the Laravel Rust 0.2.0 backend foundation with Axum routing, Tokio async runtime, SQLx database integration, correlation_id middleware across normal and error responses, and fail-closed ApiTokenGuard and session Authenticate boundaries for future RBAC.",
+        "Implemented the Next.js 16.5 BFF proxy (/api/proxy/*) enforcing /v1/* namespace allowlists, 1 MB payload caps, Origin/Referer host checks, double-submit CSRF tokens (wms_csrf), HttpOnly session cookie helpers, and sanitized X-Correlation-ID propagation.",
+        "Authored the initial PostgreSQL migration (audit_logs) with composite query indexes and PL/pgSQL BEFORE UPDATE/DELETE/TRUNCATE immutability triggers, alongside explicit domain boundary specifications separating implemented foundation controls from unimplemented WMS workflows.",
+      ],
+      id: [
+        "Membangun fondasi backend Laravel Rust 0.2.0 dengan routing Axum, runtime asinkron Tokio, integrasi database SQLx, middleware correlation_id pada respons normal maupun error, serta ApiTokenGuard fail-closed dan Authenticate sesi untuk fondasi batas RBAC.",
+        "Mengimplementasikan proxy BFF Next.js 16.5 (/api/proxy/*) dengan allowlist namespace /v1/*, batas payload 1 MB, pemeriksaan Origin/Referer, token CSRF double-submit (wms_csrf), konfigurasi cookie HttpOnly, serta propagasi X-Correlation-ID tersanitasi.",
+        "Menyusun migrasi PostgreSQL awal (audit_logs) lengkap dengan indeks komposit dan trigger imutabilitas PL/pgSQL BEFORE UPDATE/DELETE/TRUNCATE, disertai spesifikasi batas domain yang memisahkan kontrol fondasi terimplementasi dari alur kerja WMS yang masih tertunda.",
+      ],
+    },
+    reliability: {
+      en: "Implemented controls are verified through 6 passing stateless Laravel Rust tests (cargo fmt, clippy -D warnings), frontend TypeScript/ESLint/Node BFF unit tests, a clean Next.js webpack build, and 8 passing live E2E probes connecting Next.js BFF to the Laravel Rust backend. As documented in the repository, this remains an early foundation prototype: 3 PostgreSQL-dependent Rust integration tests remain pending local PostgreSQL 18 service configuration, and inventory business workflows (inbound, outbound, serial tracking, approvals, stocktake) are not yet built.",
+      id: "Kontrol yang telah diimplementasikan diverifikasi melalui 6 tes stateless Laravel Rust yang lolos (cargo fmt, clippy -D warnings), uji TypeScript/ESLint/unit BFF Node.js pada frontend, build webpack Next.js yang bersih, serta 8 probe integrasi E2E langsung antara BFF Next.js dan backend Laravel Rust. Sesuai dokumentasi repositori, proyek ini adalah prototipe fondasi awal: 3 tes integrasi Rust yang bergantung pada PostgreSQL masih tertunda konfigurasi layanan PostgreSQL 18 lokal, dan alur bisnis inventaris (inbound, outbound, pelacakan seri, persetujuan, stocktake) belum dibangun.",
+    },
+    implementation: {
+      en: [
+        "Correlation-ID middleware in Rust validating alphanumeric/UUID tokens up to 128 bytes paired with Next.js BFF UUID fallback sanitization.",
+        "Health (/up, /api/health/live) and PostgreSQL readiness (/api/health/ready) endpoints returning recoverable 503 diagnostics when DB connectivity is absent.",
+        "Strict double-submit CSRF cookie (wms_csrf, SameSite=Lax, constant-time comparison) and strict /v1/* BFF proxy path allowlist blocking internal route probing.",
+      ],
+      id: [
+        "Middleware Correlation-ID di Rust yang memvalidasi token alfanumerik/UUID hingga 128 byte, dipadukan sanitasi fallback UUID pada BFF Next.js.",
+        "Endpoint kesehatan (/up, /api/health/live) dan kesiapan PostgreSQL (/api/health/ready) yang mengembalikan diagnostik 503 recoverable saat koneksi DB belum tersedia.",
+        "Cookie CSRF double-submit ketat (wms_csrf, SameSite=Lax, perbandingan waktu konstan) serta allowlist jalur proxy BFF /v1/* untuk memblokir probing endpoint internal.",
+      ],
+    },
+    caseStudy: true,
+    isNew: true,
+    architectureSteps: [
+      {
+        id: "wms-browser-csrf",
+        label: {
+          en: "Next.js 16.5 UI & CSRF Issue",
+          id: "UI Next.js 16.5 & Penerbitan CSRF",
+        },
+        description: {
+          en: "The App Router diagnostics UI requests a 256-bit CSRF token from /api/auth/csrf (SameSite=Lax, no-store) and prepares HttpOnly-backed session boundaries.",
+          id: "UI diagnostik App Router meminta token CSRF 256-bit dari /api/auth/csrf (SameSite=Lax, no-store) dan menyiapkan batas sesi berbasis cookie HttpOnly.",
+        },
+      },
+      {
+        id: "wms-bff-proxy-guard",
+        label: {
+          en: "BFF Security Proxy (/api/proxy/*)",
+          id: "Proxy Keamanan BFF (/api/proxy/*)",
+        },
+        description: {
+          en: "Validates Host, Origin/Referer, double-submit CSRF tokens, 1 MB payload caps, and /v1/* path allowlists while sanitizing X-Correlation-ID headers before forwarding.",
+          id: "Memvalidasi Host, Origin/Referer, token CSRF double-submit, batas payload 1 MB, dan allowlist jalur /v1/* serta mensanitasi X-Correlation-ID sebelum meneruskan permintaan.",
+        },
+      },
+      {
+        id: "wms-laravel-rust-api",
+        label: {
+          en: "Laravel Rust Backend (Axum / Tokio)",
+          id: "Backend Laravel Rust (Axum / Tokio)",
+        },
+        description: {
+          en: "Applies correlation_id middleware, enforces CORS allowlists and fail-closed ApiTokenGuard/session auth boundaries, and evaluates /api/health/ready.",
+          id: "Menerapkan middleware correlation_id, membatasi CORS serta batas autentikasi fail-closed ApiTokenGuard/sesi, dan mengevaluasi /api/health/ready.",
+        },
+      },
+      {
+        id: "wms-postgres-foundation",
+        label: {
+          en: "SQLx & Audit Log Schema (PG 18)",
+          id: "SQLx & Skema Log Audit (PG 18)",
+        },
+        description: {
+          en: "Targets PostgreSQL 18 / Supabase via SQLx migrations defining append-only audit_logs with immutability triggers; domain inventory tables and PG18 service runtime remain pending.",
+          id: "Menargetkan PostgreSQL 18 / Supabase melalui migrasi SQLx untuk tabel audit_logs append-only dengan trigger imutabilitas; tabel domain stok dan runtime layanan PG18 masih tertunda.",
+        },
+      },
+    ],
+    resilienceScenarios: [
+      {
+        id: "wms-postgres-unavailable",
+        stepId: "wms-postgres-foundation",
+        title: {
+          en: "PostgreSQL 18 Unavailable During Readiness Check",
+          id: "PostgreSQL 18 Tidak Tersedia Saat Pemeriksaan Readiness",
+        },
+        normalExecution: {
+          en: "Laravel Rust executes SELECT 1 via SQLx against PostgreSQL 18 and returns HTTP 200 ready through the Next.js /api/health/ready BFF endpoint.",
+          id: "Laravel Rust menjalankan query SELECT 1 via SQLx ke PostgreSQL 18 dan mengembalikan HTTP 200 ready melalui endpoint BFF /api/health/ready.",
+        },
+        failureScenario: {
+          en: "PostgreSQL 18 is stopped, unprovisioned locally, or temporarily unreachable when the BFF or operator checks service readiness.",
+          id: "Layanan PostgreSQL 18 belum aktif, belum terkonfigurasi lokal, atau tidak terjangkau saat BFF maupun operator memeriksa kesiapan sistem.",
+        },
+        recoveryStrategy: {
+          en: "The backend catches the SQLx error cleanly and returns HTTP 503 (recoverable: true, database: unavailable) with the preserved X-Correlation-ID instead of panicking or masking failure.",
+          id: "Backend menangani error SQLx secara eksplisit dan mengembalikan HTTP 503 (recoverable: true, database: unavailable) beserta X-Correlation-ID tanpa panic atau menyamarkan kegagalan.",
+        },
+      },
+      {
+        id: "wms-bff-csrf-and-path-probe",
+        stepId: "wms-bff-proxy-guard",
+        title: {
+          en: "Unauthorized Mutation or Internal Route Probe",
+          id: "Mutasi Tanpa CSRF atau Probing Jalur Internal",
+        },
+        normalExecution: {
+          en: "Allowed /api/proxy/v1/* calls with matching Origin and timing-safe CSRF token pass through the BFF to the Axum backend.",
+          id: "Permintaan /api/proxy/v1/* yang sah dengan Origin sesuai dan token CSRF terverifikasi timing-safe diteruskan BFF ke backend Axum.",
+        },
+        failureScenario: {
+          en: "A client submits a state-changing POST without matching CSRF/Origin headers or probes non-/v1 internal endpoints such as /api/proxy/health/ready.",
+          id: "Klien mengirim POST pengubah state tanpa header CSRF/Origin yang cocok atau mencoba mengakses endpoint internal non-/v1 seperti /api/proxy/health/ready.",
+        },
+        recoveryStrategy: {
+          en: "The BFF fails closed at the perimeter—returning 403 CSRF_VALIDATION_FAILED or 400 INVALID_PROXY_PATH with a sanitized correlation ID before touching Rust upstream.",
+          id: "BFF menolak permintaan di perimeter dengan status 403 CSRF_VALIDATION_FAILED atau 400 INVALID_PROXY_PATH beserta ID korelasi tersanitasi sebelum menyentuh backend Rust.",
+        },
+      },
+    ],
+  },
+  {
     slug: "chainflow",
     name: "ChainFlow: Distributed EVM Transaction Orchestration Engine",
     domain: "github.com/dannyportfolio/Chainflow-Blockchain-Engine",
@@ -122,7 +295,6 @@ export const projects: Project[] = [
       ],
     },
     caseStudy: true,
-    isNew: true,
     architectureSteps: [
       {
         id: "api-idempotency-ingress",

@@ -1,6 +1,7 @@
 export type CuratedRelationMap = Record<string, string[]>;
 
 export const PROJECT_TO_ENGINEERING_RELATIONS: CuratedRelationMap = {
+  "wms-laravel-rust": ["production-ready-apis", "production-observability", "database-indexing"],
   chainflow: ["production-ready-apis", "background-jobs", "production-observability"],
   lendloop: ["background-jobs", "production-ready-apis", "response-projection"],
   opspilot: ["production-ready-apis", "response-projection", "database-indexing"],
@@ -12,6 +13,10 @@ export const PROJECT_TO_ENGINEERING_RELATIONS: CuratedRelationMap = {
 };
 
 export const PROJECT_TO_BLOG_RELATIONS: CuratedRelationMap = {
+  "wms-laravel-rust": [
+    "cloud-computing-modern-developer-guide",
+    "docker-vs-kubernetes-cloud-deployment",
+  ],
   chainflow: ["cloud-to-edge-pos-kubernetes-golang-nats", "docker-vs-kubernetes-cloud-deployment"],
   lendloop: [
     "serverless-architecture-cara-kerja-implementasi",
