@@ -129,7 +129,7 @@ export const projects: Project[] = [
       {
         id: "wms-browser-csrf",
         label: {
-          en: "Next.js 16.5 UI & CSRF Issue",
+          en: "Next.js 16.5 UI & CSRF Issuance",
           id: "UI Next.js 16.5 & Penerbitan CSRF",
         },
         description: {
